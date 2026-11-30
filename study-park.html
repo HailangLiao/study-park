@@ -288,7 +288,7 @@
   }
   .iframe-wrap iframe{ position:absolute; top:0; left:0; width:100%; height:100%; border:none; }
 
-  /* ---------- 阅读乐园 ---------- */
+  /* ---------- 阅读乐园：翻书绘本 ---------- */
   .read-tabs{ display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
   .read-tab{
     flex:1; min-width:90px; border:2px solid #E8E0D0; background:#fff; color:var(--ink);
@@ -297,41 +297,67 @@
   .read-tab.active{ background:var(--green); border-color:var(--green-d); color:#fff; }
   .read-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .read-book{
-    background:#fff; border-radius:18px; padding:16px 12px; text-align:center; cursor:pointer;
-    box-shadow:0 4px 12px rgba(0,0,0,.06); border:3px solid transparent; transition:transform .15s;
+    position:relative; overflow:hidden;
+    background:linear-gradient(155deg,#fffdf6,#ffefd2);
+    border:2px solid #F0DFBE; border-radius:16px; padding:16px 10px 12px; text-align:center;
+    cursor:pointer; box-shadow:0 5px 14px rgba(160,120,50,.14); transition:transform .15s;
   }
+  .read-book::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:7px;
+    background:linear-gradient(90deg,#e2bd7a,#f6dfae); box-shadow:2px 0 5px rgba(0,0,0,.08); }
   .read-book:active{ transform:scale(.95); }
-  .read-book .bc{ font-size:44px; line-height:1; }
-  .read-book .bn{ font-weight:800; font-size:15px; margin:8px 0 4px; }
-  .read-book .bd{ font-size:11px; color:var(--sub); line-height:1.5; }
-  .read-book .bp{ font-size:11px; color:#3a9a5c; font-weight:700; margin-top:4px; min-height:14px; }
-  .reader-card{ background:#fff; border-radius:20px; padding:20px; box-shadow:0 6px 18px rgba(0,0,0,.08); }
-  .reader-head{ display:flex; align-items:center; gap:8px; margin-bottom:14px; }
-  .reader-head .rt-title{ font-size:18px; font-weight:900; flex:1; }
-  .reader-head button{
-    border:none; border-radius:999px; padding:8px 14px; font-size:13px; font-weight:800; cursor:pointer;
-  }
+  .read-book .bc{ font-size:48px; line-height:1.1; animation:bob 3s ease-in-out infinite; }
+  .read-book .bn{ font-weight:900; font-size:15px; margin:8px 0 3px; }
+  .read-book .bd{ font-size:11px; color:var(--sub); line-height:1.4; }
+  .read-book .bp{ font-size:11px; color:#3a9a5c; font-weight:800; margin-top:5px; min-height:14px; }
+  @keyframes bob{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+  .reader-card{ background:#fff; border-radius:20px; padding:14px; box-shadow:0 6px 18px rgba(0,0,0,.08); }
+  .reader-head{ display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  .reader-head .rt-title{ font-size:17px; font-weight:900; flex:1; }
+  .reader-head button{ border:none; border-radius:999px; padding:8px 14px; font-size:13px; font-weight:800; cursor:pointer; }
   .r-btn-back{ background:#F0E9DC; color:var(--ink); }
   .r-btn-speak{ background:var(--blue); color:#fff; }
-  .reader-stage{
-    background:linear-gradient(160deg,#FFFDF6,#FFF6E2); border:2px solid #F2D8A7;
-    border-radius:18px; min-height:230px; padding:24px 22px; text-align:center;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  /* 3D 翻书舞台 */
+  .flipbook{ position:relative; max-width:520px; margin:0 auto; height:380px; perspective:1600px; }
+  .flip-card{
+    position:absolute; inset:0; transform-style:preserve-3d;
+    transition:transform .62s cubic-bezier(.4,.05,.2,1);
   }
-  .reader-stage .rs-emoji{ font-size:76px; line-height:1; margin-bottom:12px; }
-  .reader-stage .rs-text{
-    font-size:19px; line-height:1.9; font-weight:600; color:#4A3B2E;
-    max-width:520px; margin:0 auto; white-space:pre-line;
+  .flip-card.flipping-next{ transform:rotateY(-180deg); }
+  .flip-card.flipping-prev{ transform:rotateY(180deg); }
+  .flip-card.no-anim{ transition:none; }
+  .fb-face{
+    position:absolute; inset:0; border-radius:16px; overflow:hidden;
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    background:var(--pg-bg,linear-gradient(160deg,#FFFDF6,#FFF1D8));
+    box-shadow:0 10px 26px rgba(120,90,40,.18), inset 0 0 45px rgba(255,255,255,.7);
+    display:flex; flex-direction:column; align-items:center; padding:14px 16px 16px;
   }
-  .reader-stage .rs-poem{ font-size:22px; line-height:2; font-weight:700; }
-  .reader-stage .rs-note{ font-size:13px; color:#9A8B7C; margin-top:14px; line-height:1.6; }
-  .reader-foot{ display:flex; align-items:center; justify-content:space-between; margin-top:14px; gap:10px; }
+  .fb-front{ transform:rotateY(0deg); }
+  .fb-back{ transform:rotateY(180deg); }
+  .fb-corner{ position:absolute; top:10px; right:14px; font-size:12px; color:#B49B72; font-weight:800; }
+  .fb-scene{ font-size:110px; line-height:1.2; margin-top:8px; filter:drop-shadow(0 8px 10px rgba(0,0,0,.18)); animation:bob 3.4s ease-in-out infinite; }
+  .fb-text{
+    background:rgba(255,255,255,.86); border-radius:14px; padding:10px 15px; margin-top:auto; width:100%;
+    text-align:center; font-size:17px; line-height:1.8; font-weight:700; color:#4A3B2E;
+  }
+  .fb-text.rs-poem{ font-size:21px; line-height:1.5; }
+  .fb-py{
+    display:block; font-size:14px; color:#c0392b; margin-bottom:4px; letter-spacing:1px;
+    font-weight:600; line-height:1.5;
+  }
+  .fb-note{ font-size:12px; color:#8A7A66; margin-top:6px; line-height:1.5; text-align:center; }
+  .fb-hint{ position:absolute; bottom:6px; right:12px; font-size:11px; color:#C9B18A; }
+  .reader-foot{ display:flex; align-items:center; justify-content:space-between; margin-top:12px; gap:10px; }
   .reader-foot .rf-btn{
     background:var(--green); color:#fff; border:none; border-radius:999px;
-    padding:12px 26px; font-size:15px; font-weight:800; cursor:pointer;
+    padding:12px 24px; font-size:15px; font-weight:800; cursor:pointer;
   }
   .reader-foot .rf-btn:disabled{ opacity:.4; cursor:not-allowed; }
   .reader-foot .rf-dots{ font-size:13px; color:var(--sub); font-weight:700; }
+  /* 完成撒花 */
+  .confetti{ position:fixed; inset:0; pointer-events:none; z-index:9999; overflow:hidden; }
+  .confetti i{ position:absolute; top:-40px; font-size:26px; font-style:normal; animation:confettiFall 2.4s linear forwards; }
+  @keyframes confettiFall{ to{ transform:translateY(110vh) rotate(720deg); opacity:.2; } }
 
   /* ---------- 飞星动画 ---------- */
   @keyframes fly{
@@ -462,10 +488,22 @@
             <span class="rt-title" id="rTitle">标题</span>
             <button class="r-btn-speak" id="rSpeak">🔊 朗读</button>
           </div>
-          <div class="reader-stage">
-            <div class="rs-emoji" id="rEmoji">📖</div>
-            <p class="rs-text" id="rText">内容</p>
-            <div class="rs-note" id="rNote"></div>
+          <div class="flipbook" id="rFlipbook">
+            <div class="flip-card" id="rFlipCard">
+              <div class="fb-face fb-front" id="rFaceA">
+                <div class="fb-corner" id="rCornerA"></div>
+                <div class="fb-scene" id="rSceneA"></div>
+                <div class="fb-text" id="rTextA">内容</div>
+                <div class="fb-note" id="rNoteA"></div>
+                <div class="fb-hint">← 左右滑动翻页 →</div>
+              </div>
+              <div class="fb-face fb-back" id="rFaceB">
+                <div class="fb-corner" id="rCornerB"></div>
+                <div class="fb-scene" id="rSceneB"></div>
+                <div class="fb-text" id="rTextB">内容</div>
+                <div class="fb-note" id="rNoteB"></div>
+              </div>
+            </div>
           </div>
           <div class="reader-foot">
             <button class="rf-btn" id="rPrev">← 上一页</button>
@@ -474,7 +512,7 @@
           </div>
         </div>
         <div class="ent-warn" style="margin-top:12px;">
-          💡 读完后可以回到首页打卡任务，攒星星兑换娱乐时间哦～ 点「🔊 朗读」可以听平板念给你听。
+          💡 用手在画面上<b>左右滑动</b>就能翻页，像真的翻书一样！点「🔊 朗读」听平板念，读完一本奖励 ⭐+1。
         </div>
       </div>
     </div>
@@ -1029,51 +1067,147 @@
     renderReaderPage();
   }
 
+  /* 每页不同底色的"纸张"，像真的绘本翻页 */
+  var READ_BG = [
+    'linear-gradient(160deg,#FFFDF6,#FFEBC8)',
+    'linear-gradient(160deg,#F4FCF3,#DFF3E4)',
+    'linear-gradient(160deg,#F7F4FF,#E8DFFB)',
+    'linear-gradient(160deg,#FFF6F5,#FFE0DA)',
+    'linear-gradient(160deg,#F4FAFF,#DCEBFF)',
+    'linear-gradient(160deg,#FFFBF0,#FBE8B8)'
+  ];
+  function fillFace(which, idx){
+    var pg = readBook.pages[idx];
+    if(!pg) return;
+    var s = which;   // 'A' 或 'B'
+    document.getElementById('rScene'+s).textContent = pg.e || '📖';
+    var txt = document.getElementById('rText'+s);
+    txt.innerHTML = '';
+    if(pg.py){
+      var py = document.createElement('span');
+      py.className = 'fb-py';
+      py.textContent = pg.py;
+      txt.appendChild(py);
+    }
+    var body = document.createElement('span');
+    body.textContent = pg.t;
+    txt.appendChild(body);
+    txt.className = 'fb-text' + (pg.poem ? ' rs-poem' : '');
+    document.getElementById('rNote'+s).textContent = pg.n || '';
+    document.getElementById('rCorner'+s).textContent = (idx+1)+' / '+readBook.pages.length;
+    var face = document.getElementById(which==='A' ? 'rFaceA' : 'rFaceB');
+    face.style.setProperty('--pg-bg', READ_BG[idx % READ_BG.length]);
+  }
   function renderReaderPage(){
     if(!readBook) return;
-    var pg = readBook.pages[readPage];
     document.getElementById('rTitle').textContent = readBook.n;
-    document.getElementById('rEmoji').textContent = pg.e || '📖';
-    var txt = document.getElementById('rText');
-    txt.textContent = pg.t;
-    txt.className = 'rs-text' + (pg.poem ? ' rs-poem' : '');
-    document.getElementById('rNote').textContent = pg.n || '';
+    var card = document.getElementById('rFlipCard');
+    card.className = 'flip-card no-anim';   // 直接显示，不动画
+    fillFace('A', readPage);
     document.getElementById('rDots').textContent = (readPage+1)+' / '+readBook.pages.length;
     document.getElementById('rPrev').disabled = (readPage===0);
     var isLast = (readPage===readBook.pages.length-1);
     document.getElementById('rNext').textContent = isLast ? '🎉 读完啦' : '下一页 →';
-    // 记录进度
     data.read.progress[readBook.id] = readPage;
     save();
+    setTimeout(function(){ card.className='flip-card'; }, 30);
   }
-
+  /* 翻页"沙沙"声：Web Audio 合成，不依赖外部音频文件 */
+  var audioCtx = null;
+  function playFlipSound(){
+    if(!data.sound) return;
+    try{
+      audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+      var dur=0.22, rate=audioCtx.sampleRate, buf=audioCtx.createBuffer(1,dur*rate,rate);
+      var d=buf.getChannelData(0);
+      for(var i=0;i<d.length;i++){ d[i]=(Math.random()*2-1)*(1-i/d.length); }
+      var src=audioCtx.createBufferSource(); src.buffer=buf;
+      var filter=audioCtx.createBiquadFilter(); filter.type='bandpass'; filter.frequency.value=1800; filter.Q.value=0.8;
+      var gain=audioCtx.createGain(); gain.gain.value=0.09;
+      src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); src.start();
+    }catch(e){}
+  }
+  /* 完成一本书的撒花 */
+  function confettiBurst(){
+    var box=document.createElement('div'); box.className='confetti';
+    var emojis=['🎉','⭐','🌈','🍬','✨','🎈','🌟'];
+    for(var i=0;i<26;i++){
+      var s=document.createElement('i');
+      s.textContent=emojis[i%emojis.length];
+      s.style.left=(Math.random()*100)+'%';
+      s.style.animationDelay=(Math.random()*0.5)+'s';
+      s.style.fontSize=(18+Math.random()*18)+'px';
+      box.appendChild(s);
+    }
+    document.body.appendChild(box);
+    setTimeout(function(){ if(box.parentNode) box.parentNode.removeChild(box); }, 3200);
+  }
+  /* 带 3D 动画的翻页；dir=1 下一页，-1 上一页 */
+  var flipBusy = false;
+  function flipPage(dir){
+    var card=document.getElementById('rFlipCard');
+    fillFace('B', readPage+dir);
+    if(window.__readNoAnim){   // 自测模式：跳过动画
+      readPage+=dir; renderReaderPage(); return;
+    }
+    flipBusy=true;
+    readStopSpeak();
+    playFlipSound();
+    card.className='flip-card '+(dir>0?'flipping-next':'flipping-prev');
+    var done=false;
+    function settle(){
+      if(done) return; done=true;
+      readPage+=dir;
+      card.className='flip-card no-anim';
+      fillFace('A', readPage);
+      data.read.progress[readBook.id]=readPage; save();
+      document.getElementById('rDots').textContent=(readPage+1)+' / '+readBook.pages.length;
+      document.getElementById('rPrev').disabled=(readPage===0);
+      document.getElementById('rNext').textContent=(readPage===readBook.pages.length-1)?'🎉 读完啦':'下一页 →';
+      setTimeout(function(){ card.className='flip-card'; flipBusy=false; }, 40);
+    }
+    card.addEventListener('transitionend', settle, { once:true });
+    setTimeout(settle, 700);  // 兜底：某些浏览器不触发 transitionend
+  }
   function readNext(){
-    if(!readBook) return;
+    if(!readBook || flipBusy) return;
     if(readPage < readBook.pages.length-1){
-      readPage++;
-      renderReaderPage();
+      flipPage(1);
       playDone();
     }else{
       toast('🎉 读完《'+readBook.n+'》啦，真棒！');
-      // 完成一本书，奖励 1 颗星（每本只奖一次，用进度标记）
       var key = readBook.id+'_done';
       if(!data.read.progress[key]){
         data.read.progress[key] = 1;
         addStars(1, '读完《'+readBook.n+'》');
         flyStar();
+        confettiBurst();
         toast('🎉 读完《'+readBook.n+'》啦！奖励 ⭐+1');
       }
       readBack();
     }
   }
   function readPrev(){
-    if(readPage>0){ readPage--; renderReaderPage(); }
+    if(readBook && readPage>0 && !flipBusy){ flipPage(-1); }
   }
   function readBack(){
     readStopSpeak();
     readBook = null;
     renderReadIndex();
   }
+  /* 手势翻页：iPad 上左右滑动 */
+  (function bindReadSwipe(){
+    var x0=null;
+    document.addEventListener('touchstart', function(e){
+      if(!readBook || document.getElementById('readReader').classList.contains('hidden')) return;
+      x0 = e.touches[0].clientX;
+    }, {passive:true});
+    document.addEventListener('touchend', function(e){
+      if(x0===null || !readBook) return;
+      var dx = e.changedTouches[0].clientX - x0; x0=null;
+      if(Math.abs(dx)>50){ if(dx<0) readNext(); else readPrev(); }
+    }, {passive:true});
+  })();
 
   /* 朗读：用浏览器自带语音合成（iPad Safari 支持中文） */
   function readSpeak(){
@@ -1214,34 +1348,34 @@
     /* ---------- 诗词学习 ---------- */
     { id:'t1', cat:'poem', e:'🌙', n:'静夜思', d:'唐·李白 · 5页',
       pages:[
-        {e:'🌕', t:'床前明月光，', poem:true, n:'明亮的月光洒在床前。'},
-        {e:'❓', t:'疑是地上霜。', poem:true, n:'好像是地上铺了一层白霜。“疑”是好像的意思。'},
-        {e:'👀', t:'举头望明月，', poem:true, n:'抬起头望着天上的月亮。'},
-        {e:'🏠', t:'低头思故乡。', poem:true, n:'低下头，就想起了自己的家乡。'},
+        {e:'🌕', t:'床前明月光，', py:'chuáng qián míng yuè guāng', poem:true, n:'明亮的月光洒在床前。'},
+        {e:'❓', t:'疑是地上霜。', py:'yí shì dì shàng shuāng', poem:true, n:'好像是地上铺了一层白霜。“疑”是好像的意思。'},
+        {e:'👀', t:'举头望明月，', py:'jǔ tóu wàng míng yuè', poem:true, n:'抬起头望着天上的月亮。'},
+        {e:'🏠', t:'低头思故乡。', py:'dī tóu sī gù xiāng', poem:true, n:'低下头，就想起了自己的家乡。'},
         {e:'📖', t:'李白一个人在外地，看到月亮就想家。这首诗表达了思乡之情。', n:'小任务：背给爸爸妈妈听，再说说你想念谁？'}
       ]},
     { id:'t2', cat:'poem', e:'🌸', n:'春晓', d:'唐·孟浩然 · 5页',
       pages:[
-        {e:'😴', t:'春眠不觉晓，', poem:true, n:'春天睡得香，不知不觉天就亮了。'},
-        {e:'🐦', t:'处处闻啼鸟。', poem:true, n:'到处都能听到小鸟的叫声。'},
-        {e:'🌧️', t:'夜来风雨声，', poem:true, n:'昨天夜里刮风又下雨。'},
-        {e:'🌸', t:'花落知多少。', poem:true, n:'不知道有多少花瓣被打落了。'},
+        {e:'😴', t:'春眠不觉晓，', py:'chūn mián bù jué xiǎo', poem:true, n:'春天睡得香，不知不觉天就亮了。'},
+        {e:'🐦', t:'处处闻啼鸟。', py:'chù chù wén tí niǎo', poem:true, n:'到处都能听到小鸟的叫声。'},
+        {e:'🌧️', t:'夜来风雨声，', py:'yè lái fēng yǔ shēng', poem:true, n:'昨天夜里刮风又下雨。'},
+        {e:'🌸', t:'花落知多少。', py:'huā luò zhī duō shǎo', poem:true, n:'不知道有多少花瓣被打落了。'},
         {e:'📖', t:'这首诗写了春天的早晨，有鸟叫、有落花，美丽又有点可惜。', n:'小任务：在诗里找出“声音”和“花”。'}
       ]},
     { id:'t3', cat:'poem', e:'🦆', n:'咏鹅', d:'唐·骆宾王 · 5页',
       pages:[
-        {e:'🦢', t:'鹅，鹅，鹅，', poem:true, n:'诗人小时候看到白鹅，忍不住喊出来。'},
-        {e:'🎵', t:'曲项向天歌。', poem:true, n:'白鹅弯着脖子，朝天唱歌。“曲项”就是弯脖子。'},
-        {e:'🪶', t:'白毛浮绿水，', poem:true, n:'白色的羽毛浮在碧绿的水面上。'},
-        {e:'🔴', t:'红掌拨清波。', poem:true, n:'红色的脚掌拨动着清清的水波。'},
+        {e:'🦢', t:'鹅，鹅，鹅，', py:'é, é, é', poem:true, n:'诗人小时候看到白鹅，忍不住喊出来。'},
+        {e:'🎵', t:'曲项向天歌。', py:'qū xiàng xiàng tiān gē', poem:true, n:'白鹅弯着脖子，朝天唱歌。“曲项”就是弯脖子。'},
+        {e:'🪶', t:'白毛浮绿水，', py:'bái máo fú lǜ shuǐ', poem:true, n:'白色的羽毛浮在碧绿的水面上。'},
+        {e:'🔴', t:'红掌拨清波。', py:'hóng zhǎng bō qīng bō', poem:true, n:'红色的脚掌拨动着清清的水波。'},
         {e:'📖', t:'这首诗有颜色（白、绿、红），还有声音，把白鹅写活了！', n:'小任务：数一数诗里有几种颜色？'}
       ]},
     { id:'t4', cat:'poem', e:'🌾', n:'悯农', d:'唐·李绅 · 5页',
       pages:[
-        {e:'🌞', t:'锄禾日当午，', poem:true, n:'农民伯伯中午顶着太阳在田里锄地。'},
-        {e:'💦', t:'汗滴禾下土。', poem:true, n:'汗水一滴滴落进禾苗下的泥土里。'},
-        {e:'🍚', t:'谁知盘中餐，', poem:true, n:'谁知道碗里的饭？'},
-        {e:'❤️', t:'粒粒皆辛苦。', poem:true, n:'每一粒米都来之不易，都是辛苦种出来的。'},
+        {e:'🌞', t:'锄禾日当午，', py:'chú hé rì dāng wǔ', poem:true, n:'农民伯伯中午顶着太阳在田里锄地。'},
+        {e:'💦', t:'汗滴禾下土。', py:'hàn dī hé xià tǔ', poem:true, n:'汗水一滴滴落进禾苗下的泥土里。'},
+        {e:'🍚', t:'谁知盘中餐，', py:'shéi zhī pán zhōng cān', poem:true, n:'谁知道碗里的饭？'},
+        {e:'❤️', t:'粒粒皆辛苦。', py:'lì lì jiē xīn kǔ', poem:true, n:'每一粒米都来之不易，都是辛苦种出来的。'},
         {e:'📖', t:'这首诗告诉我们：要爱惜粮食，不浪费每一粒米。', n:'小任务：今天吃饭时，把碗里的米粒吃干净吧！'}
       ]}
   ];
@@ -1799,6 +1933,14 @@
     (function(){
       var out=[];
       function O(msg){ out.push(msg); }
+      function dump(err){
+        var pre=document.createElement('pre');
+        pre.id='enttest';
+        pre.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#111;color:#0f0;font-size:12px;padding:8px;white-space:pre-wrap;';
+        pre.textContent=out.join('\n')+'\nERROR: '+(err&&err.stack||err);
+        document.body.appendChild(pre);
+      }
+      window.addEventListener('error', function(e){ dump(e.error||e.message); });
 
       // 重置为测试数据：3 颗星（保留 videoPos 字段，防 undefined）
       data.stars = 3;
@@ -1882,6 +2024,7 @@
 
       // ---- 阅读乐园自测 ----
       O('20) 阅读乐园自测 ----');
+      window.__readNoAnim = true;   // 跳过翻页动画，便于连续翻页断言
       O('21) 书总数=' + READ_BOOKS.length + ' (绘本4+成语4+诗词4=12)');
       var cats = {picture:0,idiom:0,poem:0};
       READ_BOOKS.forEach(function(b){ cats[b.cat]++; });
@@ -1902,6 +2045,17 @@
       O('27) 读完标记存在? ' + !!data.read.progress[testBook.id+'_done']);
       // 朗读按钮存在
       O('28) 朗读按钮存在? ' + !!document.getElementById('rSpeak'));
+      // ---- 翻书体验自测 ----
+      O('29) 翻书体验自测 ----');
+      O('30) 翻书舞台存在? ' + !!document.getElementById('rFlipbook'));
+      readOpen(READ_BOOKS[8]); // 静夜思（有拼音）
+      O('31) 拼音显示=' + document.getElementById('rTextA').querySelector('.fb-py').textContent);
+      O('32) 场景emoji=' + document.getElementById('rSceneA').textContent);
+      O('33) 纸张底色已设? ' + !!document.getElementById('rFaceA').style.getPropertyValue('--pg-bg'));
+      var dots1=document.getElementById('rDots').textContent;
+      readNext();
+      O('34) 翻页后页码变化? ' + (dots1!==document.getElementById('rDots').textContent));
+      readBack();
 
       var pre=document.createElement('pre');
       pre.id='enttest';
