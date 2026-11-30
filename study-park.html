@@ -256,17 +256,82 @@
   /* 页内嵌入游戏 */
   #entIframeBox{ display:none; margin-top:14px; }
   #entIframeBox.show{ display:block; }
-  .iframe-head{ display:flex; align-items:center; gap:8px; margin-bottom:8px; }
-  .iframe-head .ig-n{ font-weight:800; font-size:15px; flex:1; }
-  .iframe-head .ig-close{
-    background:var(--red); color:#fff; border:none; border-radius:999px;
-    padding:6px 14px; font-size:13px; font-weight:800; cursor:pointer;
+  .iframe-head{ display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+  .iframe-head .ig-n{ font-weight:800; font-size:15px; flex:1; min-width:120px; }
+  .iframe-head .ig-btn{
+    border:none; border-radius:999px; padding:7px 14px; font-size:13px; font-weight:800; cursor:pointer;
   }
+  .iframe-head .ig-full{ background:var(--purple); color:#fff; }
+  .iframe-head .ig-close{ background:var(--red); color:#fff; }
+  /* 视频选集 */
+  .ep-picker{ display:none; margin:10px 0 2px; }
+  .ep-picker.show{ display:block; }
+  .ep-picker .ep-h{ font-size:13px; font-weight:800; color:var(--sub); margin-bottom:8px; }
+  .ep-picker .ep-list{ display:flex; flex-wrap:wrap; gap:8px; }
+  .ep-picker .ep{
+    background:#fff; border:2px solid #E8E0D0; border-radius:12px;
+    padding:8px 12px; font-size:13px; font-weight:700; cursor:pointer; color:var(--ink);
+    min-width:46px; text-align:center;
+  }
+  .ep-picker .ep.active{ background:var(--gold); border-color:var(--gold-d); color:#fff; }
+  .ep-picker .ep.seen::after{ content:' ✓'; color:#3a9a5c; }
+  /* 全屏时让播放器铺满 */
+  #entIframeBox:fullscreen{ background:#000; padding:12px; margin:0; }
+  #entIframeBox:fullscreen .iframe-head{ background:#000; }
+  #entIframeBox:fullscreen .iframe-wrap{ padding-bottom:0; height:calc(100vh - 90px); }
+  #entIframeBox:fullscreen .iframe-wrap iframe{ height:100%; }
+  #entIframeBox:fullscreen .ep-picker,
+  #entIframeBox:fullscreen .ent-warn{ display:none; }
   .iframe-wrap{
     position:relative; width:100%; height:0; padding-bottom:130%; border-radius:18px; overflow:hidden;
     background:#1a1a2e; box-shadow:0 8px 24px rgba(0,0,0,.2);
   }
   .iframe-wrap iframe{ position:absolute; top:0; left:0; width:100%; height:100%; border:none; }
+
+  /* ---------- 阅读乐园 ---------- */
+  .read-tabs{ display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+  .read-tab{
+    flex:1; min-width:90px; border:2px solid #E8E0D0; background:#fff; color:var(--ink);
+    border-radius:14px; padding:10px 6px; font-size:14px; font-weight:800; cursor:pointer;
+  }
+  .read-tab.active{ background:var(--green); border-color:var(--green-d); color:#fff; }
+  .read-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .read-book{
+    background:#fff; border-radius:18px; padding:16px 12px; text-align:center; cursor:pointer;
+    box-shadow:0 4px 12px rgba(0,0,0,.06); border:3px solid transparent; transition:transform .15s;
+  }
+  .read-book:active{ transform:scale(.95); }
+  .read-book .bc{ font-size:44px; line-height:1; }
+  .read-book .bn{ font-weight:800; font-size:15px; margin:8px 0 4px; }
+  .read-book .bd{ font-size:11px; color:var(--sub); line-height:1.5; }
+  .read-book .bp{ font-size:11px; color:#3a9a5c; font-weight:700; margin-top:4px; min-height:14px; }
+  .reader-card{ background:#fff; border-radius:20px; padding:20px; box-shadow:0 6px 18px rgba(0,0,0,.08); }
+  .reader-head{ display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+  .reader-head .rt-title{ font-size:18px; font-weight:900; flex:1; }
+  .reader-head button{
+    border:none; border-radius:999px; padding:8px 14px; font-size:13px; font-weight:800; cursor:pointer;
+  }
+  .r-btn-back{ background:#F0E9DC; color:var(--ink); }
+  .r-btn-speak{ background:var(--blue); color:#fff; }
+  .reader-stage{
+    background:linear-gradient(160deg,#FFFDF6,#FFF6E2); border:2px solid #F2D8A7;
+    border-radius:18px; min-height:230px; padding:24px 22px; text-align:center;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .reader-stage .rs-emoji{ font-size:76px; line-height:1; margin-bottom:12px; }
+  .reader-stage .rs-text{
+    font-size:19px; line-height:1.9; font-weight:600; color:#4A3B2E;
+    max-width:520px; margin:0 auto; white-space:pre-line;
+  }
+  .reader-stage .rs-poem{ font-size:22px; line-height:2; font-weight:700; }
+  .reader-stage .rs-note{ font-size:13px; color:#9A8B7C; margin-top:14px; line-height:1.6; }
+  .reader-foot{ display:flex; align-items:center; justify-content:space-between; margin-top:14px; gap:10px; }
+  .reader-foot .rf-btn{
+    background:var(--green); color:#fff; border:none; border-radius:999px;
+    padding:12px 26px; font-size:15px; font-weight:800; cursor:pointer;
+  }
+  .reader-foot .rf-btn:disabled{ opacity:.4; cursor:not-allowed; }
+  .reader-foot .rf-dots{ font-size:13px; color:var(--sub); font-weight:700; }
 
   /* ---------- 飞星动画 ---------- */
   @keyframes fly{
@@ -373,6 +438,48 @@
     </section>
   </section>
 
+  <!-- 阅读乐园 -->
+  <section id="pageRead" class="hidden">
+    <div class="card">
+      <h2 class="sec-title">📖 阅读乐园 <small>绘本 · 成语 · 诗词</small></h2>
+      <p style="color:var(--sub);font-size:13px;margin:-4px 0 14px;">每天读一点，知识慢慢积累～ 内容免费，不花星星哦！</p>
+
+      <!-- 目录视图 -->
+      <div id="readIndex">
+        <div class="read-tabs" id="readTabs">
+          <button class="read-tab active" data-cat="picture">🖼️ 绘本阅读</button>
+          <button class="read-tab" data-cat="idiom">🏮 成语故事</button>
+          <button class="read-tab" data-cat="poem">📜 诗词学习</button>
+        </div>
+        <div class="read-grid" id="readGrid"></div>
+      </div>
+
+      <!-- 阅读视图 -->
+      <div id="readReader" class="hidden">
+        <div class="reader-card">
+          <div class="reader-head">
+            <button class="r-btn-back" id="rBack">← 返回书架</button>
+            <span class="rt-title" id="rTitle">标题</span>
+            <button class="r-btn-speak" id="rSpeak">🔊 朗读</button>
+          </div>
+          <div class="reader-stage">
+            <div class="rs-emoji" id="rEmoji">📖</div>
+            <p class="rs-text" id="rText">内容</p>
+            <div class="rs-note" id="rNote"></div>
+          </div>
+          <div class="reader-foot">
+            <button class="rf-btn" id="rPrev">← 上一页</button>
+            <span class="rf-dots" id="rDots">1 / 1</span>
+            <button class="rf-btn" id="rNext">下一页 →</button>
+          </div>
+        </div>
+        <div class="ent-warn" style="margin-top:12px;">
+          💡 读完后可以回到首页打卡任务，攒星星兑换娱乐时间哦～ 点「🔊 朗读」可以听平板念给你听。
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 娱乐广场 -->
   <section id="pageEnt" class="hidden">
     <div class="card">
@@ -405,10 +512,15 @@
       <div id="entIframeBox">
         <div class="iframe-head">
           <span class="ig-n" id="ifName">内容</span>
-          <button class="ig-close" id="ifClose">✕ 关闭</button>
+          <button class="ig-btn ig-full" id="ifFull">⛶ 全屏</button>
+          <button class="ig-btn ig-close" id="ifClose">✕ 关闭</button>
         </div>
-        <div class="iframe-wrap"><iframe id="entFrame" loading="lazy"></iframe></div>
-        <div class="ent-warn" style="margin-top:10px;">⏱️ 本内容在页面内播放，娱乐时间到会自动关闭。</div>
+        <div class="ep-picker" id="epPicker">
+          <div class="ep-h" id="epHeader">📺 选集</div>
+          <div class="ep-list" id="epList"></div>
+        </div>
+        <div class="iframe-wrap"><iframe id="entFrame" loading="lazy" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true" allow="fullscreen; autoplay; encrypted-media"></iframe></div>
+        <div class="ent-warn" style="margin-top:10px;">⏱️ 本内容在页面内播放，娱乐时间到会自动关闭。点「⛶ 全屏」可放大观看。</div>
       </div>
 
       <div class="ent-warn">
@@ -484,6 +596,7 @@
 
 <nav>
   <button data-page="home" class="active"><span class="ni">🏠</span>首页</button>
+  <button data-page="read" class="read-nav"><span class="ni">📖</span>阅读乐园</button>
   <button data-page="ent" class="ent-nav"><span class="ni">🎮</span>娱乐广场</button>
   <button data-page="reward"><span class="ni">⭐</span>星星兑换</button>
   <button data-page="parent"><span class="ni">🔧</span>家长</button>
@@ -577,6 +690,9 @@
         if(typeof d.ent.timerCost !== 'number') d.ent.timerCost = 0;
         if(!d.ent.videoPos || typeof d.ent.videoPos !== 'object') d.ent.videoPos = {};
       }
+      // 阅读乐园进度字段
+      if(!d.read || typeof d.read !== 'object') d.read = { progress:{} };
+      if(!d.read.progress || typeof d.read.progress !== 'object') d.read.progress = {};
       return d;
     }catch(e){ return fresh(); }
   }
@@ -597,7 +713,8 @@
         timerTotal: 0,     // 本次兑换总分钟
         timerCost: 0,      // 本次兑换花的星
         videoPos: {}       // bvid -> 上次看到秒数（续播）
-      }
+      },
+      read: { progress:{} } // 阅读乐园：书id -> 上次读到第几页(0起)
     };
   }
   var data = load();
@@ -606,6 +723,8 @@
     if(!data.ent || typeof data.ent !== 'object') data.ent = {};
     if(!data.ent.videoPos || typeof data.ent.videoPos !== 'object') data.ent.videoPos = {};
     if(!data.ent.usedMin || typeof data.ent.usedMin !== 'object') data.ent.usedMin = {};
+    if(!data.read || typeof data.read !== 'object') data.read = {};
+    if(!data.read.progress || typeof data.read.progress !== 'object') data.read.progress = {};
     localStorage.setItem('studyPark.v1', JSON.stringify(data));
   }
 
@@ -836,13 +955,17 @@
   function showPage(p){
     curPage=p;
     document.getElementById('pageHome').classList.toggle('hidden', p!=='home');
+    document.getElementById('pageRead').classList.toggle('hidden', p!=='read');
     document.getElementById('pageEnt').classList.toggle('hidden', p!=='ent');
     document.getElementById('pageReward').classList.toggle('hidden', p!=='reward');
     document.getElementById('pageParent').classList.toggle('hidden', p!=='parent');
     document.querySelectorAll('nav button').forEach(function(b){
       b.classList.toggle('active', b.dataset.page===p);
     });
+    // 离开娱乐广场页时退出全屏，避免在别的页面残留全屏播放器
+    if(p!=='ent' && document.fullscreenElement){ try{ document.exitFullscreen(); }catch(e){} }
     if(p==='reward') renderRewards();
+    if(p==='read') renderReadIndex();
     if(p==='ent') renderEnt();
     if(p==='parent'){
       if(!parentUnlocked){
@@ -860,6 +983,125 @@
     document.getElementById('dailyMinInput').value=data.dailyMin;
     document.getElementById('soundSel').value=data.sound?'1':'0';
     renderTaskEdits(); renderRewardEdits(); renderGrantList(); renderLog();
+  }
+
+  /* ============ 阅读乐园逻辑 ============ */
+  var readCat = 'picture';        // 当前分类
+  var readBook = null;            // 当前打开的书
+  var readPage = 0;               // 当前页(0起)
+  var readSpeakOn = false;        // 朗读开关
+
+  function readBooksByCat(cat){ return READ_BOOKS.filter(function(b){ return b.cat===cat; }); }
+  function readProgress(id){ return data.read.progress[id] || 0; }
+
+  /* 渲染书架目录 */
+  function renderReadIndex(){
+    document.getElementById('readIndex').classList.remove('hidden');
+    document.getElementById('readReader').classList.add('hidden');
+    document.querySelectorAll('#readTabs .read-tab').forEach(function(b){
+      b.classList.toggle('active', b.dataset.cat===readCat);
+    });
+    var grid = document.getElementById('readGrid');
+    grid.innerHTML = '';
+    readBooksByCat(readCat).forEach(function(b){
+      var el = document.createElement('div');
+      el.className = 'read-book';
+      var p = readProgress(b.id);
+      var prog = p>0 ? (p>=b.pages.length-1 ? '✅ 已读完' : '📖 读到第 '+(p+1)+' 页') : '✨ 还没开始';
+      el.innerHTML =
+        '<div class="bc">'+b.e+'</div>'+
+        '<div class="bn">'+esc(b.n)+'</div>'+
+        '<div class="bd">'+esc(b.d)+'</div>'+
+        '<div class="bp">'+prog+'</div>';
+      el.addEventListener('click', function(){ readOpen(b); });
+      grid.appendChild(el);
+    });
+  }
+
+  /* 打开一本书：从上次进度继续 */
+  function readOpen(b){
+    readBook = b;
+    var p = readProgress(b.id);
+    if(p >= b.pages.length) p = 0;
+    readPage = p;
+    document.getElementById('readIndex').classList.add('hidden');
+    document.getElementById('readReader').classList.remove('hidden');
+    renderReaderPage();
+  }
+
+  function renderReaderPage(){
+    if(!readBook) return;
+    var pg = readBook.pages[readPage];
+    document.getElementById('rTitle').textContent = readBook.n;
+    document.getElementById('rEmoji').textContent = pg.e || '📖';
+    var txt = document.getElementById('rText');
+    txt.textContent = pg.t;
+    txt.className = 'rs-text' + (pg.poem ? ' rs-poem' : '');
+    document.getElementById('rNote').textContent = pg.n || '';
+    document.getElementById('rDots').textContent = (readPage+1)+' / '+readBook.pages.length;
+    document.getElementById('rPrev').disabled = (readPage===0);
+    var isLast = (readPage===readBook.pages.length-1);
+    document.getElementById('rNext').textContent = isLast ? '🎉 读完啦' : '下一页 →';
+    // 记录进度
+    data.read.progress[readBook.id] = readPage;
+    save();
+  }
+
+  function readNext(){
+    if(!readBook) return;
+    if(readPage < readBook.pages.length-1){
+      readPage++;
+      renderReaderPage();
+      playDone();
+    }else{
+      toast('🎉 读完《'+readBook.n+'》啦，真棒！');
+      // 完成一本书，奖励 1 颗星（每本只奖一次，用进度标记）
+      var key = readBook.id+'_done';
+      if(!data.read.progress[key]){
+        data.read.progress[key] = 1;
+        addStars(1, '读完《'+readBook.n+'》');
+        flyStar();
+        toast('🎉 读完《'+readBook.n+'》啦！奖励 ⭐+1');
+      }
+      readBack();
+    }
+  }
+  function readPrev(){
+    if(readPage>0){ readPage--; renderReaderPage(); }
+  }
+  function readBack(){
+    readStopSpeak();
+    readBook = null;
+    renderReadIndex();
+  }
+
+  /* 朗读：用浏览器自带语音合成（iPad Safari 支持中文） */
+  function readSpeak(){
+    if(!('speechSynthesis' in window)){ toast('这个浏览器暂不支持朗读哦'); return; }
+    if(readSpeakOn){ readStopSpeak(); return; }
+    var pg = readBook.pages[readPage];
+    var text = pg.t + (pg.n ? '。'+pg.n : '');
+    try{
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      u.rate = 0.85;
+      // 尽量挑中文声音
+      var voices = speechSynthesis.getVoices();
+      for(var i=0;i<voices.length;i++){
+        if(/zh|Chinese|中文/i.test(voices[i].lang+' '+voices[i].name)){ u.voice=voices[i]; break; }
+      }
+      u.onend = function(){ readSpeakOn=false; document.getElementById('rSpeak').textContent='🔊 朗读'; };
+      speechSynthesis.speak(u);
+      readSpeakOn = true;
+      document.getElementById('rSpeak').textContent='⏹ 停止';
+    }catch(e){ toast('朗读启动失败，请重试'); }
+  }
+  function readStopSpeak(){
+    if(readSpeakOn){ try{ speechSynthesis.cancel(); }catch(e){} }
+    readSpeakOn = false;
+    var btn = document.getElementById('rSpeak');
+    if(btn) btn.textContent = '🔊 朗读';
   }
 
   /* ============ 娱乐广场 ============ */
@@ -882,14 +1124,126 @@
     { e:'🐵', n:'大闹天宫 上集', d:'1961 年经典国漫，孙悟空花果山水帘洞', bvid:'BV1Gk4y1t7pB', dur:2609 },
     { e:'🏮', n:'中国唱诗班·元日', d:'古诗动画，讲春节年味（5分钟）', bvid:'BV17b411Y7ZZ', dur:351 },
     { e:'🔧', n:'螺丝钉 第五季', d:'俄罗斯经典科普动画，日常小知识', bvid:'BV1eygmeyERi', dur:320 },
-    { e:'🔬', n:'儿童科普动画合集', d:'128 集科普启蒙：地理/科学/天文/恐龙', bvid:'BV1RUBPYgEGc', dur:3023 },
+    { e:'🔬', n:'儿童科普动画合集', d:'128 集科普启蒙：地理/科学/天文/恐龙', bvid:'BV1RUBPYgEGc', dur:3023, parts:20 },
     { e:'🔤', n:'一年级·汉语拼音', d:'拼音字母表跟读示范（学习向）', bvid:'BV1Ny1pBDEEa', dur:615 },
-    { e:'🐒', n:'西游记 儿童版', d:'经典《西游记》儿童版 100 集（合集长片）', bvid:'BV1ki4y1T73J', dur:5275 },
+    { e:'🐒', n:'西游记 儿童版', d:'经典《西游记》儿童版 100 集（合集长片）', bvid:'BV1ki4y1T73J', dur:5275, parts:20 },
     { e:'⚡', n:'提欧奥特曼 第01集（中文配音）', d:'一集完整，中文配音的奥特曼正片', bvid:'BV16gHm64EBK', dur:1405 },
-    { e:'🦸', n:'初代奥特曼 4K 全39集', d:'1966 年经典，原音中字，播放33万', bvid:'BV1dFByByE1m', dur:129407 },
-    { e:'🐉', n:'奶龙十分钟合集', d:'可爱的小恐龙奶龙搞笑合集（10分钟）', bvid:'BV1hBfFBYEpA', dur:604 },
-    { e:'🔨', n:'开心锤锤合集1（第1-10集）', d:'乐观少年锤锤的搞笑日常（15分钟）', bvid:'BV1mzV3zaE9B', dur:895 },
-    { e:'🚀', n:'儿童科普纪录片·宇宙篇', d:'212 集宇宙科普纪录片（超长合集）', bvid:'BV1pXtqegE1V', dur:39642 }
+    { e:'🦸', n:'初代奥特曼 4K 全39集', d:'1966 年经典，原音中字（39集可逐集选）', bvid:'BV1dFByByE1m', dur:3400, parts:39 },
+    { e:'🐉', n:'奶龙十分钟合集', d:'可爱的小恐龙奶龙搞笑合集（10分钟）', bvid:'BV1hBfFBYEpA', dur:604, parts:15 },
+    { e:'🔨', n:'开心锤锤合集1（第1-10集）', d:'乐观少年锤锤的搞笑日常（15分钟）', bvid:'BV1mzV3zaE9B', dur:895, parts:10 },
+    { e:'🚀', n:'儿童科普纪录片·宇宙篇', d:'212 集宇宙科普纪录片（超长合集）', bvid:'BV1pXtqegE1V', dur:39642, parts:30 }
+  ];
+
+  /* ============ 阅读乐园：绘本 / 成语故事 / 诗词 ============
+     全部为原创改编、适合一年级的简短内容；每本书由若干"页"组成，
+     pages: [{e:大图emoji, t:正文, n:小注释(可选), poem:true(诗)}]
+     progress 存在 data.read.progress：id -> 上次读到第几页（从0开始） */
+  var READ_BOOKS = [
+    /* ---------- 绘本阅读 ---------- */
+    { id:'p1', cat:'picture', e:'🐔', n:'小公鸡和大公鸡', d:'学会谦虚和礼貌 · 5页',
+      pages:[
+        {e:'🐔', t:'清晨，农场里飞来一只小公鸡。它站在篱笆上，喔喔喔地打鸣，神气极了。', n:'小朋友，你见过公鸡打鸣吗？'},
+        {e:'🌞', t:'太阳公公升起来了。小公鸡骄傲地说：“全世界数我最早起床！”', n:''},
+        {e:'🐓', t:'老公鸡走过来，笑眯眯地说：“孩子，我每天比你起得更早呢。”', n:''},
+        {e:'😳', t:'小公鸡红了脸，低下头说：“对不起，我不该这么骄傲。”', n:'虚心使人进步哦～'},
+        {e:'🤝', t:'从此，小公鸡和老公鸡一起打鸣，农场里每天都是欢快的歌声。', n:'故事告诉我们：做人要谦虚、有礼貌。'}
+      ]},
+    { id:'p2', cat:'picture', e:'🐜', n:'小蚂蚁搬家', d:'团结力量大 · 5页',
+      pages:[
+        {e:'🐜', t:'下雨前，小蚂蚁们排着队搬家。它们要搬到高一点的地方去。', n:'你知道蚂蚁搬家要下雨吗？'},
+        {e:'🍞', t:'一只小蚂蚁发现了一块大面包屑，可是它一个人搬不动。', n:''},
+        {e:'🐜🐜', t:'它回去叫来好多伙伴，大家一起抬，嘿哟嘿哟——面包屑动啦！', n:''},
+        {e:'🌧️', t:'大雨哗哗下起来，蚂蚁们已经安全地搬进了新家。', n:''},
+        {e:'💪', t:'小蚂蚁明白了：一个人的力量小，大家团结起来力量大！', n:'故事告诉我们：团结就是力量。'}
+      ]},
+    { id:'p3', cat:'picture', e:'🐢', n:'小乌龟的生日', d:'友善与分享 · 5页',
+      pages:[
+        {e:'🎂', t:'今天是小乌龟的生日，朋友们都来给它庆祝。', n:''},
+        {e:'🐰', t:'小兔子带来一根胡萝卜，小松鼠带来一把松果。', n:''},
+        {e:'🐢', t:'小乌龟把生日蛋糕切成小块，分给每一位好朋友。', n:'好东西要和大家分享～'},
+        {e:'🎈', t:'大家一起唱歌、吹蜡烛，屋子里满是笑声。', n:''},
+        {e:'❤️', t:'小乌龟想：有朋友一起过生日，真幸福呀！', n:'故事告诉我们：友善和分享会带来快乐。'}
+      ]},
+    { id:'p4', cat:'picture', e:'🌱', n:'种子睡着了', d:'认识植物生长 · 5页',
+      pages:[
+        {e:'🌰', t:'一粒小种子睡在泥土里，暖暖的，真舒服。', n:'种子也会“睡觉”哦，这叫休眠。'},
+        {e:'💧', t:'春雨滴滴答答落下来，种子喝饱了水，伸了个懒腰。', n:''},
+        {e:'🌱', t:'小发芽啦！它探出嫩绿的小脑袋，好奇地看着世界。', n:'种子发芽需要水、空气和适宜的温度。'},
+        {e:'☀️', t:'阳光照过来，小苗越长越高，长出了绿油油的叶子。', n:''},
+        {e:'🌻', t:'夏天，小苗开出了美丽的花。原来每一粒种子都有梦想！', n:'故事告诉我们：只要努力生长，就会开花。'}
+      ]},
+
+    /* ---------- 成语故事 ---------- */
+    { id:'i1', cat:'idiom', e:'🐍', n:'画蛇添足', d:'多此一举反而坏事 · 6页',
+      pages:[
+        {e:'🍶', t:'古时候，有几个人比赛画蛇，谁先画好，就能喝这壶酒。', n:'画蛇添足：比喻做了多余的事，反而不恰当。'},
+        {e:'🐍', t:'有个人很快画好了一条蛇，他得意地拿起酒壶。', n:''},
+        {e:'✋', t:'他看别人还没画完，就说：“我还能给蛇添上几只脚呢！”', n:''},
+        {e:'🦶', t:'他一边说，一边真的给蛇画起了脚。', n:'蛇本来就没有脚呀！'},
+        {e:'😱', t:'另一个人画好了蛇，夺过酒壶说：“蛇没有脚，你画的不是蛇！”', n:''},
+        {e:'📖', t:'那个人失去了酒。这个故事告诉我们：做事不要多此一举。', n:'想一想：你有没有做过“画蛇添足”的事？'}
+      ]},
+    { id:'i2', cat:'idiom', e:'🐇', n:'守株待兔', d:'不能守着侥幸过日子 · 6页',
+      pages:[
+        {e:'🌳', t:'从前，有个农夫在田里干活，田边有一棵大树桩。', n:'守株待兔：比喻死守经验，不知变通。'},
+        {e:'💥', t:'忽然，一只兔子飞快地跑过来，撞在树桩上，昏了过去。', n:''},
+        {e:'😄', t:'农夫捡到兔子，高兴极了：“今天真走运！”', n:''},
+        {e:'🪑', t:'从此他天天坐在树桩旁等兔子，田也不种了。', n:'兔子哪会天天撞树呀？'},
+        {e:'🌾', t:'结果兔子没等到，田里长满了野草，庄稼全荒了。', n:''},
+        {e:'📖', t:'这个故事告诉我们：好运气不会常有，勤快劳动才有收获。', n:'想一想：不劳而获靠得住吗？'}
+      ]},
+    { id:'i3', cat:'idiom', e:'🐑', n:'亡羊补牢', d:'知错就改还不晚 · 6页',
+      pages:[
+        {e:'🐑', t:'从前，有个人养了一群羊。一天早上，他发现少了一只羊。', n:'亡羊补牢：出了问题后及时补救，还不算晚。'},
+        {e:'🕳️', t:'原来羊圈破了个洞，夜里狼从洞里钻进来把羊叼走了。', n:''},
+        {e:'🙅', t:'邻居劝他赶快修羊圈，他却满不在乎：“羊都丢了，修它干嘛？”', n:''},
+        {e:'🐺', t:'第二天，他又丢了一只羊。这下他着急了。', n:''},
+        {e:'🔨', t:'他赶紧堵上洞，把羊圈修得结结实实，再也没丢过羊。', n:''},
+        {e:'📖', t:'这个故事告诉我们：犯了错误及时改正，就能避免更大的损失。', n:'想一想：发现错误后，你是马上改还是拖着？'}
+      ]},
+    { id:'i4', cat:'idiom', e:'🎋', n:'胸有成竹', d:'做事前先想好办法 · 6页',
+      pages:[
+        {e:'🎨', t:'古时候有位画家叫文与可，他最擅长画竹子。', n:'胸有成竹：比喻做事之前已经有了通盘的考虑。'},
+        {e:'🎋', t:'为了画好竹子，他在房前屋后种了许多竹子，天天仔细观察。', n:''},
+        {e:'👀', t:'春天看竹笋怎么长大，夏天看竹叶怎么舒展，风雨天也去看。', n:''},
+        {e:'🖌️', t:'时间久了，竹子的样子全记在他心里。他一提笔，竹子就跃然纸上。', n:'“跃然纸上”就是好像跳到纸上一样生动。'},
+        {e:'👏', t:'人们都说：“文与可画竹时，心里早就有完整的竹子啦！”', n:''},
+        {e:'📖', t:'这个故事告诉我们：做事前做好准备，成功就更有把握。', n:'想一想：你写作文前会先想好写什么吗？'}
+      ]},
+
+    /* ---------- 诗词学习 ---------- */
+    { id:'t1', cat:'poem', e:'🌙', n:'静夜思', d:'唐·李白 · 5页',
+      pages:[
+        {e:'🌕', t:'床前明月光，', poem:true, n:'明亮的月光洒在床前。'},
+        {e:'❓', t:'疑是地上霜。', poem:true, n:'好像是地上铺了一层白霜。“疑”是好像的意思。'},
+        {e:'👀', t:'举头望明月，', poem:true, n:'抬起头望着天上的月亮。'},
+        {e:'🏠', t:'低头思故乡。', poem:true, n:'低下头，就想起了自己的家乡。'},
+        {e:'📖', t:'李白一个人在外地，看到月亮就想家。这首诗表达了思乡之情。', n:'小任务：背给爸爸妈妈听，再说说你想念谁？'}
+      ]},
+    { id:'t2', cat:'poem', e:'🌸', n:'春晓', d:'唐·孟浩然 · 5页',
+      pages:[
+        {e:'😴', t:'春眠不觉晓，', poem:true, n:'春天睡得香，不知不觉天就亮了。'},
+        {e:'🐦', t:'处处闻啼鸟。', poem:true, n:'到处都能听到小鸟的叫声。'},
+        {e:'🌧️', t:'夜来风雨声，', poem:true, n:'昨天夜里刮风又下雨。'},
+        {e:'🌸', t:'花落知多少。', poem:true, n:'不知道有多少花瓣被打落了。'},
+        {e:'📖', t:'这首诗写了春天的早晨，有鸟叫、有落花，美丽又有点可惜。', n:'小任务：在诗里找出“声音”和“花”。'}
+      ]},
+    { id:'t3', cat:'poem', e:'🦆', n:'咏鹅', d:'唐·骆宾王 · 5页',
+      pages:[
+        {e:'🦢', t:'鹅，鹅，鹅，', poem:true, n:'诗人小时候看到白鹅，忍不住喊出来。'},
+        {e:'🎵', t:'曲项向天歌。', poem:true, n:'白鹅弯着脖子，朝天唱歌。“曲项”就是弯脖子。'},
+        {e:'🪶', t:'白毛浮绿水，', poem:true, n:'白色的羽毛浮在碧绿的水面上。'},
+        {e:'🔴', t:'红掌拨清波。', poem:true, n:'红色的脚掌拨动着清清的水波。'},
+        {e:'📖', t:'这首诗有颜色（白、绿、红），还有声音，把白鹅写活了！', n:'小任务：数一数诗里有几种颜色？'}
+      ]},
+    { id:'t4', cat:'poem', e:'🌾', n:'悯农', d:'唐·李绅 · 5页',
+      pages:[
+        {e:'🌞', t:'锄禾日当午，', poem:true, n:'农民伯伯中午顶着太阳在田里锄地。'},
+        {e:'💦', t:'汗滴禾下土。', poem:true, n:'汗水一滴滴落进禾苗下的泥土里。'},
+        {e:'🍚', t:'谁知盘中餐，', poem:true, n:'谁知道碗里的饭？'},
+        {e:'❤️', t:'粒粒皆辛苦。', poem:true, n:'每一粒米都来之不易，都是辛苦种出来的。'},
+        {e:'📖', t:'这首诗告诉我们：要爱惜粮食，不浪费每一粒米。', n:'小任务：今天吃饭时，把碗里的米粒吃干净吧！'}
+      ]}
   ];
 
   /* 今日已用娱乐分钟 */
@@ -1041,8 +1395,9 @@
       a.dataset.bvid=v.bvid;
       a.dataset.vname=v.n;
       a.href='javascript:void(0)';
-      var posHtml = entVidPosLabel(v.bvid, v.dur);
-      a.innerHTML='<div class="gi">'+v.e+'</div><div class="gn">'+esc(v.n)+'</div><div class="gd">'+esc(v.d)+'<br>'+(posHtml ? '<b style="color:#3a9a5c;">'+posHtml+'</b>' : '<b style="color:#e5533d;">▶ B站播放</b>')+'</div>';
+      var posHtml = entVidPosLabel(v);
+      var epBadge = (v.parts||1)>1 ? '<b style="color:#8a5cf0;">📺 '+v.parts+'集可换</b> · ' : '';
+      a.innerHTML='<div class="gi">'+v.e+'</div><div class="gn">'+esc(v.n)+'</div><div class="gd">'+esc(v.d)+'<br>'+epBadge+(posHtml ? '<b style="color:#3a9a5c;">'+posHtml+'</b>' : '<b style="color:#e5533d;">▶ B站播放</b>')+'</div>';
       if(entCurrentVid===v.bvid) a.classList.add('playing');
       vgrid.appendChild(a);
     });
@@ -1087,47 +1442,84 @@
     renderEnt();
   }
 
-  /* 动画屋播放（B站外链播放器，关闭弹幕 + 续播） */
+  /* 动画屋播放（B站外链播放器，关闭弹幕 + 选集 + 续播 + 全屏） */
   var entCurrentVid='';
+  var entCurrentPart=1;      // 当前选集（从1开始）
   var entPosTimer=null;      // 进度心跳定时器
   var entPlayStartAt=0;      // 本次开始播放的时间戳
   var entPlayStartPos=0;     // 本次开始时的进度（秒）
 
-  function entOpenVideo(v){
+  /* 进度 key：多P视频按 bvid:p 分开存，单P用 bvid */
+  function vidPosKey(bvid, part){ return part>1 ? (bvid+':p'+part) : bvid; }
+
+  /* 打开视频：part 省略则用上次的选集 */
+  function entOpenVideo(v, part){
     if(!data.ent.timerEnd || data.ent.timerEnd<=Date.now()){
       toast('⏰ 没有娱乐时间啦，先用星星兑换吧！');
       showPage('ent');
       return;
     }
+    var maxPart = v.parts || 1;
+    if(!part || part<1) part = 1;
+    if(part>maxPart) part = maxPart;
     entCurrentVid=v.bvid;
-    document.getElementById('ifName').textContent='🎬 '+v.n;
+    entCurrentPart=part;
+    document.getElementById('ifName').textContent='🎬 '+v.n+(maxPart>1?' · 第'+part+'集':'');
 
-    // 续播：读上次进度
-    var prevPos = (data.ent.videoPos||{})[v.bvid] || 0;
+    // 续播：读上次进度（按集）
+    var pkey = vidPosKey(v.bvid, part);
+    var prevPos = (data.ent.videoPos||{})[pkey] || 0;
     if(prevPos < 0) prevPos = 0;
-    // 若上次看完（>=99%），重头开始
     var total = v.dur || 0;
     if(total>0 && prevPos >= total*0.95) prevPos = 0;
 
     entPlayStartPos = prevPos;
     entPlayStartAt = Date.now();
-    // B站外链播放器：关闭弹幕 danmaku=0，自动播放，t= 从第 prevPos 秒开始
+    // B站外链播放器：bvid + p(选集) + danmaku=0 + autoplay + t(续播秒数)
     var src = 'https://player.bilibili.com/player.html?bvid='+v.bvid+'&danmaku=0&autoplay=1';
+    if(part>1) src += '&p='+part;
     if(prevPos>0) src += '&t='+Math.floor(prevPos);
     document.getElementById('entFrame').src = src;
     document.getElementById('entIframeBox').classList.add('show');
+
+    renderEpPicker(v, part);
 
     // 心跳：每 10 秒估算观看进度并保存（跨域无法读真实进度，按实际播放时间累计）
     if(entPosTimer) clearInterval(entPosTimer);
     entPosTimer = setInterval(function(){
       var est = entPlayStartPos + (Date.now()-entPlayStartAt)/1000;
       if(est > 0){
-        data.ent.videoPos[entCurrentVid] = Math.floor(est);
+        data.ent.videoPos[vidPosKey(entCurrentVid, entCurrentPart)] = Math.floor(est);
         save();
       }
     }, 10000);
 
     renderEnt();
+  }
+
+  /* 渲染选集按钮 */
+  function renderEpPicker(v, cur){
+    var box = document.getElementById('epPicker');
+    var maxPart = v.parts || 1;
+    if(maxPart<=1){ box.classList.remove('show'); return; }
+    box.classList.add('show');
+    document.getElementById('epHeader').textContent='📺 选集（共 '+maxPart+' 集，点集数切换）';
+    var list = document.getElementById('epList');
+    list.innerHTML = '';
+    for(var i=1;i<=maxPart;i++){
+      (function(n){
+        var b = document.createElement('button');
+        b.className = 'ep' + (n===cur ? ' active' : '');
+        var seen = (data.ent.videoPos||{})[vidPosKey(v.bvid, n)] || 0;
+        if(seen>5) b.classList.add('seen');
+        b.textContent = '第'+n+'集';
+        b.addEventListener('click', function(){
+          entStopVideoPos();          // 切集前先存当前集进度
+          entOpenVideo(v, n);          // 播放新集
+        });
+        list.appendChild(b);
+      })(i);
+    }
   }
 
   function entStopVideoPos(){
@@ -1136,25 +1528,49 @@
       var est = entPlayStartPos + (Date.now()-entPlayStartAt)/1000;
       // 只在确实看了才存（>5秒）
       if(est > 5){
-        data.ent.videoPos[entCurrentVid] = Math.floor(est);
+        data.ent.videoPos[vidPosKey(entCurrentVid, entCurrentPart)] = Math.floor(est);
         save();
       }
     }
   }
 
-  /* 显示某个视频的观看进度 */
-  function entVidPosLabel(bvid, dur){
-    var pos = (data.ent.videoPos||{})[bvid] || 0;
+  /* 显示某个视频的观看进度（多P显示"已看X集"） */
+  function entVidPosLabel(v){
+    var maxPart = v.parts || 1;
+    if(maxPart>1){
+      var seen = 0, lastPart = 0, lastPos = 0;
+      for(var p=1;p<=maxPart;p++){
+        var pos = (data.ent.videoPos||{})[vidPosKey(v.bvid, p)] || 0;
+        if(pos>5){ seen++; lastPart=p; lastPos=pos; }
+      }
+      if(seen>0) return '▶ 已看 '+seen+' 集（上次第'+lastPart+'集 '+fmtTime(lastPos)+'）';
+      return '';
+    }
+    var pos = (data.ent.videoPos||{})[v.bvid] || 0;
     if(!pos) return '';
-    var label = '';
-    if(dur && pos >= dur*0.95) label='✅ 已看完';
-    else label='▶ 续看 '+fmtTime(pos)+(dur?' / '+fmtTime(dur):'');
-    return label;
+    if(v.dur && pos >= v.dur*0.95) return '✅ 已看完';
+    return '▶ 续看 '+fmtTime(pos)+(v.dur?' / '+fmtTime(v.dur):'');
   }
   function fmtTime(s){
     s=Math.floor(s||0);
     var m=Math.floor(s/60), sec=s%60;
     return m+':'+(sec<10?'0'+sec:sec);
+  }
+
+  /* 全屏切换 */
+  function entToggleFullscreen(){
+    var box = document.getElementById('entIframeBox');
+    try{
+      if(document.fullscreenElement){
+        document.exitFullscreen();
+      }else if(box.requestFullscreen){
+        box.requestFullscreen();
+      }else if(box.webkitRequestFullscreen){
+        box.webkitRequestFullscreen();   // iPad Safari
+      }else{
+        toast('这个浏览器不支持全屏，横屏观看效果更好哦');
+      }
+    }catch(e){ toast('全屏失败，可以试试把平板横过来'); }
   }
 
   /* 游戏卡片点击：委托处理 */
@@ -1177,6 +1593,16 @@
     entOpenVideo(v);
   });
   document.getElementById('ifClose').addEventListener('click', entCloseIframe);
+  document.getElementById('ifFull').addEventListener('click', entToggleFullscreen);
+
+  /* ============ 阅读乐园事件 ============ */
+  document.querySelectorAll('#readTabs .read-tab').forEach(function(b){
+    b.addEventListener('click', function(){ readCat=b.dataset.cat; renderReadIndex(); });
+  });
+  document.getElementById('rBack').addEventListener('click', readBack);
+  document.getElementById('rPrev').addEventListener('click', readPrev);
+  document.getElementById('rNext').addEventListener('click', readNext);
+  document.getElementById('rSpeak').addEventListener('click', readSpeak);
 
   /* ============ 确认框 ============ */
   var cfCb=null;
@@ -1434,6 +1860,48 @@
       var src3 = document.getElementById('entFrame').getAttribute('src');
       O('12) 无进度视频不带t=? ' + (src3.indexOf('&t=')<0 && src3.indexOf('?t=')<0));
       entStopVideoPos();
+
+      // ---- 选集 + 全屏自测 ----
+      O('13) 选集/全屏自测 ----');
+      var vMulti = ENT_VIDEOS[8]; // 初代奥特曼 parts:39
+      entCloseIframe();
+      entOpenVideo(vMulti, 5);
+      var srcP = document.getElementById('entFrame').getAttribute('src');
+      O('14) 选第5集 URL带p=5? ' + (srcP.indexOf('p=5')>=0));
+      O('15) 选集按钮出现? ' + document.getElementById('epPicker').classList.contains('show'));
+      O('16) 选集按钮数量=' + document.querySelectorAll('#epList .ep').length + ' (期待 39)');
+      O('17) 全屏按钮存在? ' + !!document.getElementById('ifFull'));
+      // iframe 允许全屏属性
+      O('18) iframe allowfullscreen? ' + document.getElementById('entFrame').hasAttribute('allowfullscreen'));
+      // 分集进度独立：第5集存进度不应影响第1集
+      entStopVideoPos();
+      var v1key = vidPosKey(vMulti.bvid, 1), v5key = vidPosKey(vMulti.bvid, 5);
+      data.ent.videoPos[v5key] = 120;
+      O('19) 分集进度key独立? ' + (v1key!==v5key && v5key.indexOf(':p5')>=0));
+      entCloseIframe();
+
+      // ---- 阅读乐园自测 ----
+      O('20) 阅读乐园自测 ----');
+      O('21) 书总数=' + READ_BOOKS.length + ' (绘本4+成语4+诗词4=12)');
+      var cats = {picture:0,idiom:0,poem:0};
+      READ_BOOKS.forEach(function(b){ cats[b.cat]++; });
+      O('22) 分类统计=' + cats.picture+'/'+cats.idiom+'/'+cats.poem);
+      // 打开一本书并翻页
+      showPage('read');
+      var testBook = READ_BOOKS[0];
+      readOpen(testBook);
+      O('23) 阅读器显示? ' + !document.getElementById('readReader').classList.contains('hidden'));
+      O('24) 第一页标题=' + document.getElementById('rTitle').textContent);
+      readNext(); readNext();
+      O('25) 翻2页后进度=' + readProgress(testBook.id) + ' (期待 2)');
+      var beforeStars = data.stars;
+      // 翻到末页并读完
+      while(readPage < testBook.pages.length-1) readNext();
+      readNext(); // 触发读完奖励
+      O('26) 读完奖励星星=' + (data.stars - beforeStars) + ' (期待 1)');
+      O('27) 读完标记存在? ' + !!data.read.progress[testBook.id+'_done']);
+      // 朗读按钮存在
+      O('28) 朗读按钮存在? ' + !!document.getElementById('rSpeak'));
 
       var pre=document.createElement('pre');
       pre.id='enttest';
