@@ -190,6 +190,45 @@
   }
   nav button .ni{ font-size:22px; }
   nav button.active{ color:var(--green-d); background:#EAFBF4; }
+   /* ---------- 进阶学习页 ---------- */
+   .adv-tabs{ display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+   .adv-tab{
+     flex:1; min-width:80px; border:2px solid #E8E0D0; background:#fff; color:var(--ink);
+     border-radius:14px; padding:10px 5px; font-size:14px; font-weight:800; cursor:pointer;
+   }
+   .adv-tab.active{ background:var(--green-d); border-color:#2BA87E; color:#fff; }
+   .adv-card{
+     background:#fff; border:2px solid #EFE6D4; border-radius:16px; padding:13px;
+     margin-bottom:11px; box-shadow:0 3px 10px rgba(80,60,120,.08);
+   }
+   .adv-top{ display:flex; gap:11px; align-items:flex-start; }
+   .adv-emoji{ font-size:38px; line-height:1; flex-shrink:0; }
+   .adv-info{ flex:1; min-width:0; }
+   .adv-name{ font-size:15px; font-weight:900; margin-bottom:3px; }
+   .adv-desc{ font-size:12px; color:var(--sub); line-height:1.5; }
+   .adv-meta{ margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; }
+   .adv-badge{ font-size:11px; padding:2px 8px; border-radius:999px; background:#F0EBFF; color:#5B4AC0; font-weight:800; }
+   .adv-badge.g{ background:#EAFBF4; color:var(--green-d); }
+   .adv-badge.src{ background:#FFF4DE; color:#B57A16; }
+   .adv-btns{ display:flex; gap:8px; margin-top:11px; }
+   .adv-btn{
+     flex:1; border:none; border-radius:12px; padding:10px; font-size:13px; font-weight:800;
+     cursor:pointer; color:#fff; background:var(--green-d);
+   }
+   .adv-btn.new{ background:#5B8DEF; }
+   .adv-btn:active{ transform:scale(.97); }
+   .adv-sub{ margin-top:10px; border-top:1px dashed #EADFC8; padding-top:9px; display:none; flex-wrap:wrap; gap:6px; }
+   .adv-sub.show{ display:flex; }
+   .adv-sub button{
+     border:1.5px solid #D9E8FF; background:#F4F9FF; color:#28405c; border-radius:999px;
+     padding:6px 11px; font-size:12px; font-weight:700; cursor:pointer;
+   }
+   #studyIframeBox{ display:none; margin-top:16px; }
+   #studyIframeBox.show{ display:block; }
+   #studyIframeBox:fullscreen{ background:#000; padding:12px; margin:0; }
+   #studyIframeBox:fullscreen .iframe-wrap{ padding-bottom:0; height:calc(100vh - 90px); }
+   #studyIframeBox:fullscreen .iframe-wrap iframe{ height:100%; }
+   #studyIframeBox:fullscreen .ent-warn{ display:none; }
   /* ---------- 弹窗 ---------- */
   .overlay{
     position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:100;
@@ -650,6 +689,29 @@
     </div>
   </section>
 
+  <!-- 进阶学习（2-6年级） -->
+  <section id="pageStudy" class="hidden">
+    <div class="card">
+      <h2 class="sec-title">🎓 进阶学习 <small>二年级 ~ 六年级</small></h2>
+      <p style="color:var(--sub);font-size:13px;margin:-4px 0 14px;">
+        孩子长大也能用！全部来自 GitHub 开源项目或优质免费平台，家长已挑选。学习本身<b>免费、不花星星</b>～
+      </p>
+      <div class="adv-tabs" id="advTabs"></div>
+      <div id="advList"></div>
+      <!-- 页内 iframe 面板 -->
+      <div id="studyIframeBox">
+        <div class="iframe-head">
+          <span class="ig-n" id="stFrameName">内容</span>
+          <button class="ig-btn ig-new" id="stNewWin">↗ 新窗口</button>
+          <button class="ig-btn ig-full" id="stFull">⛶ 全屏</button>
+          <button class="ig-btn ig-close" id="stClose">✕ 关闭</button>
+        </div>
+        <div class="iframe-wrap"><iframe id="stFrame" loading="lazy" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true" allow="fullscreen; autoplay; encrypted-media; speech-synthesis; microphone"></iframe></div>
+        <div class="ent-warn" style="margin-top:10px;">📚 免费学习内容是页内打开的，不占用娱乐时间。看完点「关闭」回来。（若网站在 iPad 上显示异常，可点「↗ 新窗口」）</div>
+      </div>
+    </div>
+  </section>
+
   <!-- 兑换页 -->
   <section id="pageReward" class="hidden">
     <div class="card">
@@ -718,6 +780,7 @@
   <button data-page="home" class="active"><span class="ni">🏠</span>首页</button>
   <button data-page="read" class="read-nav"><span class="ni">📖</span>阅读乐园</button>
   <button data-page="ent" class="ent-nav"><span class="ni">🎮</span>娱乐广场</button>
+  <button data-page="study" class="study-nav"><span class="ni">🎓</span>进阶学习</button>
   <button data-page="reward"><span class="ni">⭐</span>星星兑换</button>
   <button data-page="parent"><span class="ni">🔧</span>家长</button>
 </nav>
@@ -1076,6 +1139,7 @@
     curPage=p;
     document.getElementById('pageHome').classList.toggle('hidden', p!=='home');
     document.getElementById('pageRead').classList.toggle('hidden', p!=='read');
+    document.getElementById('pageStudy').classList.toggle('hidden', p!=='study');
     document.getElementById('pageEnt').classList.toggle('hidden', p!=='ent');
     document.getElementById('pageReward').classList.toggle('hidden', p!=='reward');
     document.getElementById('pageParent').classList.toggle('hidden', p!=='parent');
@@ -1090,6 +1154,7 @@
       else if(readSource==='stpageflip'){ renderSfSeries(); renderSfGrid(); }
     }
     if(p==='ent') renderEnt();
+    if(p==='study') renderAdv();
     if(p==='parent'){
       if(!parentUnlocked){
         showPwd(); return;
@@ -1106,6 +1171,151 @@
     document.getElementById('dailyMinInput').value=data.dailyMin;
     document.getElementById('soundSel').value=data.sound?'1':'0';
     renderTaskEdits(); renderRewardEdits(); renderGrantList(); renderLog();
+  }
+
+  /* ============ 进阶学习（2-6年级四科资源） ============
+     全部经 2026-12-01 核实：GitHub 项目 star/许可 + 在线页响应头 iframe 可嵌入性
+     mode: 'iframe'(页内打开) / 'new'(新窗口打开，受限站点)
+     sub: PhET 多仿真子项，点卡片先展开子列表 */
+  var ADV_CATS = [
+    { key:'chinese', n:'📖 语文', items:[
+      { e:'📢', n:'中小学语文示范诵读库', g:'1–6年级', src:'央广网 · MIT',
+        d:'中央人民广播电台权威朗读，按年级学期分类，可搜索，播放进度自动保存。课文听读首选。',
+        url:'https://zedex.github.io/mandarin-reading-resource/', mode:'iframe' },
+      { e:'✍️', n:'阅读理解 · 41考点', g:'3–6年级', src:'GitHub 开源',
+        d:'41个阅读考点 + 27种问法反查 + 22条答题口诀 + 六大答题思维，还附59页可打印练习PDF。',
+        url:'https://ttbingo.github.io/chinese-reading-41/', mode:'iframe' },
+      { e:'🐻', n:'哪吒学汉字', g:'2–4年级', src:'GitHub · MIT · 255★',
+        d:'1200+汉字听音识字、笔画书写、游戏闯关，还有一至六年级古诗朗读（带拼音注释），支持平板护眼模式。',
+        url:'https://dhjz.github.io/hanzi-study/', mode:'iframe' },
+      { e:'🎒', n:'聪聪学堂（全科）', g:'1–6年级', src:'GitHub · MIT · 1439★',
+        d:'内容最强：4480课时、2.8万道题、284篇分级故事、课本原页逐句听读、错题本、宠物装扮。站点限制不能页内嵌，只能新窗口打开。',
+        url:'https://d3nmsqi4n72idj.cloudfront.net/', mode:'new' }
+    ]},
+    { key:'math', n:'🔢 数学', items:[
+      { e:'🧮', n:'随身学口算', g:'1–3年级', src:'GitHub · Apache-2.0 · 312★',
+        d:'加减乘除口算题自动生成，轻量无登录，适合每天练几分钟保持计算手感。',
+        url:'https://www.suiyan.cc/demo/psm', mode:'iframe' },
+      { e:'📐', n:'GeoGebra 几何', g:'3–6年级', src:'开源 · 非商用免费',
+        d:'动态几何画图：拖动就能看图形变化，函数、角度、面积直观可见。数学可视化首选。',
+        url:'https://www.geogebra.org/classic', mode:'iframe' },
+      { e:'🧩', n:'Polypad 虚拟教具', g:'2–4年级', src:'Amplify · 免费',
+        d:'分数条、十格阵、几何拼块等虚拟教具，动手拼一拼就懂抽象概念，iPad 触控友好。',
+        url:'https://polypad.amplify.com/embed/', mode:'iframe' },
+      { e:'📊', n:'Mathigon 交互数学', g:'4–6年级', src:'GitHub · 400★',
+        d:'设计精良的交互式数学课程，可视化探索数学概念。站点限制不能页内嵌，新窗口打开。',
+        url:'https://mathigon.org/', mode:'new' }
+    ]},
+    { key:'english', n:'🔤 英语', items:[
+      { e:'🔊', n:'iReader 译林英语点读', g:'4–6年级', src:'GitHub · MIT',
+        d:'译林英语4A–6A教材同步：单句点读/循环、全文朗读、0.5–2倍速、双语四模式，进度本地保存。',
+        url:'https://tap.ichochy.com', mode:'iframe' },
+      { e:'🎲', n:'自然拼读乐园 Phonics Fun', g:'2–3年级', src:'GitHub 开源',
+        d:'记忆翻翻乐 + 听音猜词 + 单词拼拼乐三合一，星星奖励、伴读小鸟，用设备语音朗读，单文件无广告。',
+        url:'https://k-liu2016.github.io/phonics-game/', mode:'iframe' },
+      { e:'📚', n:'Yara Reads 拼读故事', g:'2–4年级', src:'GitHub · MIT',
+        d:'点任意单词就能分解音素、逐音播放再读整词，专为刚学完 phonics 的孩子设计的过渡阅读器。',
+        url:'https://yarareads.finereli.com', mode:'iframe' },
+      { e:'🐝', n:'Buzzphonics', g:'2–3年级', src:'GitHub · MIT · 64★',
+        d:'英式 Phonics 发音学习：字母音与拼读组合，亲子向，界面活泼。',
+        url:'https://www.buzzphonics.com/', mode:'iframe' }
+    ]},
+    { key:'science', n:'🔬 科学·编程', items:[
+      { e:'⚡', n:'PhET 互动科学仿真', g:'2–6年级', src:'科罗拉多大学 · 非商用',
+        d:'科学启蒙天花板：物理/化学/数学上百个精美交互仿真。点开选具体实验（气球静电、电路、能量、分数、分子…）。',
+        mode:'sub', sub:[
+          { n:'🎈 气球静电', url:'https://phet.colorado.edu/sims/html/balloons-and-static-electricity/latest/balloons-and-static-electricity_en.html' },
+          { n:'💡 电路搭建', url:'https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html' },
+          { n:'🛹 能量滑板', url:'https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_en.html' },
+          { n:'🧬 搭建分子', url:'https://phet.colorado.edu/sims/html/build-a-molecule/latest/build-a-molecule_en.html' },
+          { n:'🌍 重力与轨道', url:'https://phet.colorado.edu/sims/html/gravity-and-orbits/latest/gravity-and-orbits_en.html' },
+          { n:'🌿 自然选择', url:'https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_en.html' },
+          { n:'🍰 分数配对', url:'https://phet.colorado.edu/sims/html/fraction-matcher/latest/fraction-matcher_en.html' },
+          { n:'🔢 分数入门', url:'https://phet.colorado.edu/sims/html/fractions-intro/latest/fractions-intro_en.html' },
+          { n:'📏 数轴整数', url:'https://phet.colorado.edu/sims/html/number-line-integers/latest/number-line-integers_en.html' }
+        ]},
+      { e:'🤖', n:'Blockly Games 编程闯关', g:'2–6年级', src:'GitHub · Apache-2.0 · 1374★',
+        d:'8 个渐进式拼图游戏（迷宫、拼图、滑块…），边玩边学循环、条件、函数，无需登录，iPad 触控友好。',
+        url:'https://blockly.games/', mode:'iframe' }
+    ]}
+  ];
+  var advCat = 'chinese';
+  var stUrl = '';
+
+  function renderAdv(){
+    var tabs = document.getElementById('advTabs');
+    tabs.innerHTML = '';
+    ADV_CATS.forEach(function(c){
+      var b = document.createElement('button');
+      b.className = 'adv-tab' + (c.key===advCat ? ' active' : '');
+      b.textContent = c.n;
+      b.addEventListener('click', function(){ advCat = c.key; renderAdv(); });
+      tabs.appendChild(b);
+    });
+    var list = document.getElementById('advList');
+    list.innerHTML = '';
+    var cat = null;
+    ADV_CATS.forEach(function(c){ if(c.key===advCat) cat = c; });
+    if(!cat) return;
+    cat.items.forEach(function(it, idx){
+      var card = document.createElement('div');
+      card.className = 'adv-card';
+      card.innerHTML =
+        '<div class="adv-top"><div class="adv-emoji">' + it.e + '</div><div class="adv-info">' +
+        '<div class="adv-name">' + it.n + '</div>' +
+        '<div class="adv-desc">' + it.d + '</div>' +
+        '<div class="adv-meta"><span class="adv-badge g">' + it.g + '</span><span class="adv-badge src">' + it.src + '</span></div>' +
+        '</div></div>' +
+        '<div class="adv-btns">' +
+        (it.mode==='new'
+          ? '<button class="adv-btn new" data-act="new">↗ 新窗口打开</button>'
+          : it.mode==='sub'
+            ? '<button class="adv-btn" data-act="sub">📋 选择实验 (' + it.sub.length + ')</button>'
+            : '<button class="adv-btn" data-act="in">📄 页内打开</button><button class="adv-btn new" data-act="new">↗ 新窗口</button>') +
+        '</div>' +
+        (it.mode==='sub' ? '<div class="adv-sub" id="advSub' + idx + '"></div>' : '');
+      list.appendChild(card);
+      card.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var act = btn.dataset.act;
+          if(act==='new'){ window.open(it.url, '_blank'); return; }
+          if(act==='in'){ stOpen(it.url, it.n); return; }
+          if(act==='sub'){
+            var box = document.getElementById('advSub' + idx);
+            box.classList.toggle('show');
+            if(box.childNodes.length===0){
+              it.sub.forEach(function(sb){
+                var s = document.createElement('button');
+                s.textContent = sb.n;
+                s.addEventListener('click', function(){ stOpen(sb.url, '⚡ ' + sb.n); });
+                box.appendChild(s);
+              });
+            }
+          }
+        });
+      });
+    });
+  }
+  function stOpen(url, name){
+    stUrl = url;
+    document.getElementById('stFrameName').textContent = name;
+    document.getElementById('stFrame').src = url;
+    document.getElementById('stNewWin').onclick = function(){ window.open(url, '_blank'); };
+    document.getElementById('studyIframeBox').classList.add('show');
+  }
+  function stClose(){
+    document.getElementById('studyIframeBox').classList.remove('show');
+    document.getElementById('stFrame').src = 'about:blank';
+    if(document.fullscreenElement){ try{ document.exitFullscreen(); }catch(e){} }
+  }
+  function stFull(){
+    var box = document.getElementById('studyIframeBox');
+    try{
+      if(document.fullscreenElement) document.exitFullscreen();
+      else if(box.requestFullscreen) box.requestFullscreen();
+      else if(box.webkitRequestFullscreen) box.webkitRequestFullscreen();
+      else toast('这个浏览器不支持全屏，横屏观看效果更好');
+    }catch(e){}
   }
 
   /* ============ 阅读乐园逻辑（StoryBloom / StPageFlip / Little World） ============ */
@@ -1754,6 +1964,10 @@
   document.getElementById('ifClose').addEventListener('click', entCloseIframe);
   document.getElementById('ifFull').addEventListener('click', entToggleFullscreen);
 
+  /* ============ 进阶学习事件 ============ */
+  document.getElementById('stClose').addEventListener('click', stClose);
+  document.getElementById('stFull').addEventListener('click', stFull);
+
   /* ============ 阅读乐园事件 ============ */
   document.querySelectorAll('#readSource .read-tab').forEach(function(b){
     b.addEventListener('click', function(){ showReadSource(b.dataset.src); });
@@ -2086,6 +2300,27 @@
       O('38) 切回StoryBloom? ' + (readSource==='storybloom' && !document.getElementById('srcStorybloom').classList.contains('hidden')));
       O('39) 离线书架DOM已删? ' + !document.getElementById('readOffline'));
       O('40) 自测完成');
+      // ---- 进阶学习自测 ----
+      O('41) 进阶学习自测 ----');
+      showPage('study');
+      O('42) 进阶页显示? ' + !document.getElementById('pageStudy').classList.contains('hidden'));
+      O('43) 科目tab数=' + document.querySelectorAll('#advTabs .adv-tab').length + ' (期待 4)');
+      O('44) 语文卡片数=' + document.querySelectorAll('#advList .adv-card').length);
+      ADV_CATS.forEach(function(c){
+        advCat = c.key; renderAdv();
+        O('45) [' + c.n + '] 卡片=' + document.querySelectorAll('#advList .adv-card').length);
+      });
+      advCat = 'chinese'; renderAdv();
+      var it0 = ADV_CATS[0].items[0];
+      stOpen(it0.url, it0.n);
+      O('46) iframe打开? ' + document.getElementById('studyIframeBox').classList.contains('show'));
+      O('47) iframe src=' + document.getElementById('stFrame').getAttribute('src'));
+      stClose();
+      O('48) 关闭后清空? ' + (document.getElementById('stFrame').getAttribute('src')==='about:blank'));
+      advCat = 'science'; renderAdv();
+      var subBtn = document.querySelector('#advList [data-act="sub"]');
+      if(subBtn){ subBtn.click(); O('49) PhET子实验数=' + document.querySelectorAll('#advList .adv-sub button').length); }
+      O('50) 自测完成');
       var pre=document.createElement('pre');
       pre.id='enttest';
       pre.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#111;color:#0f0;font-size:12px;padding:8px;white-space:pre-wrap;';
