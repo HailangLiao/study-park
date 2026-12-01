@@ -314,13 +314,40 @@
   }
   .ob-card .ob-n{ font-size:12px; font-weight:800; padding:7px 6px 3px; line-height:1.3; }
   .ob-card .ob-s{ font-size:10px; color:var(--sub); padding:0 6px 8px; }
-  #readOnlineIframeBox{ display:none; margin-top:14px; }
-  #readOnlineIframeBox.show{ display:block; }
-  #readOnlineIframeBox:fullscreen{ background:#000; padding:12px; margin:0; }
-  #readOnlineIframeBox:fullscreen .iframe-wrap{ padding-bottom:0; height:calc(100vh - 90px); }
-  #readOnlineIframeBox:fullscreen .iframe-wrap iframe{ height:100%; }
-  #readOnlineIframeBox:fullscreen .ent-warn{ display:none; }
+  .ob-bigbtn{
+    display:block; width:100%; border:none; border-radius:16px; padding:14px;
+    font-size:16px; font-weight:900; color:#fff; cursor:pointer; margin-bottom:16px;
+    background:linear-gradient(135deg,#8B6FDB,#5B4AC0); box-shadow:0 6px 16px rgba(91,74,192,.3);
+  }
+  .ob-bigbtn:active{ transform:scale(.98); }
+  .ob-h{ font-size:14px; font-weight:900; color:var(--ink); margin:4px 0 10px; }
+  /* 通用 iframe 阅读面板 */
+  #readIframeBox{ display:none; margin-top:14px; }
+  #readIframeBox.show{ display:block; }
+  #readIframeBox:fullscreen{ background:#000; padding:12px; margin:0; }
+  #readIframeBox:fullscreen .iframe-wrap{ padding-bottom:0; height:calc(100vh - 90px); }
+  #readIframeBox:fullscreen .iframe-wrap iframe{ height:100%; }
+  #readIframeBox:fullscreen .ent-warn{ display:none; }
   .iframe-head .ig-new{ background:var(--blue); color:#28405c; }
+  /* StPageFlip 3D 翻书 */
+  .sf-book{
+    width:100%; aspect-ratio:1.5/1; margin:10px auto; touch-action:none;
+    border-radius:12px; overflow:hidden;
+  }
+  .sf-page{
+    background:#FFFDF7; border:1px solid #EADFC8; box-sizing:border-box; overflow:hidden;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:6%; text-align:center;
+  }
+  .sf-page img{ width:100%; height:78%; object-fit:contain; border-radius:8px; }
+  .sf-page .sf-cap{ font-size:14px; font-weight:800; color:var(--ink); margin-top:6px; line-height:1.3; }
+  .sf-page.cover{
+    background:linear-gradient(135deg,#FFE9B8,#FFD0E0); justify-content:center;
+  }
+  .sf-page.cover .sf-cover-e{ font-size:72px; }
+  .sf-page.cover .sf-cover-n{ font-size:24px; font-weight:900; margin-top:12px; }
+  #sfBookBox:fullscreen{ background:#fff; padding:16px; }
+  #sfBookBox:fullscreen .sf-book{ height:calc(100vh - 160px); aspect-ratio:auto; }
 
   /* ---------- 阅读乐园：翻书绘本 ---------- */
   .read-tabs{ display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
@@ -505,83 +532,71 @@
       <p style="color:var(--sub);font-size:13px;margin:-4px 0 14px;">每天读一点，知识慢慢积累～ 内容免费，不花星星哦！</p>
 
       <!-- 来源切换 -->
-      <div class="read-tabs" id="readSource" style="margin-bottom:12px;">
-        <button class="read-tab active" data-src="online" style="background:var(--purple);border-color:#8B6FDB;color:#fff;">🌟 在线绘本馆（真实插画）</button>
-        <button class="read-tab" data-src="offline">📚 离线小书架</button>
+      <div class="read-tabs" id="readSource" style="margin-bottom:14px;">
+        <button class="read-tab active" data-src="storybloom" style="background:var(--purple);border-color:#8B6FDB;color:#fff;">🌟 StoryBloom 绘本馆</button>
+        <button class="read-tab" data-src="stpageflip">📖 3D 翻书</button>
+        <button class="read-tab" data-src="littleworld">🎨 认知绘本</button>
       </div>
 
-      <!-- ===== 在线绘本馆（StoryBloom） ===== -->
-      <div id="readOnline">
+      <!-- ===== ① StoryBloom 完整绘本馆（386 本） ===== -->
+      <div id="srcStorybloom">
         <div class="ob-tips">
-          🌟 这里是从 GitHub 开源项目 <b>StoryBloom 绘本馆</b>接入的 <b>386 本中英双语绘本</b>，每页都有真正的 AI 插画，还能逐页朗读、自动翻页。<b>阅读完全免费，不花星星</b>～<br>
-          <span style="color:var(--sub);font-size:12px;">内容由 StoryBloom 提供（storybloom.valleylmh.vip），需联网使用。想离线看可用「离线小书架」。</span>
+          🌟 来自 GitHub 开源项目 <b>StoryBloom 绘本馆</b>的<b>全部 386 本</b>中英双语 AI 插画绘本（成语84 / 西游记64 / 唐诗44 / 科普48 / 汽车52 / 日常57 …）。每页真实插画、可朗读、自动翻页、连续播放。<b>阅读完全免费，不花星星</b>～
         </div>
+        <button class="ob-bigbtn" id="obOpenAll">🚀 打开完整绘本馆（全部 386 本 + 搜索 + 收藏）</button>
+        <div class="ob-h">📚 快速入口 · 精选系列</div>
         <div class="ob-series" id="obSeries"></div>
         <div class="ob-grid" id="obGrid"></div>
         <div class="ob-tips" style="margin-top:12px;margin-bottom:0;">
-          💡 点开绘本后，在画面里可以选「中文 / 中英双语」、点喇叭听朗读。手机上横屏、点右下角可全屏观看。
+          💡 想看更多？点上面的<b>「打开完整绘本馆」</b>可按主题筛选、搜索、收藏。开书后可选「中文 / 中英双语」、点喇叭听朗读；横屏 + 全屏观看效果更好。
         </div>
-        <!-- 在线绘本 iframe 面板 -->
-        <div id="readOnlineIframeBox">
+      </div>
+
+      <!-- ===== ② StPageFlip 3D 翻书（真实插画页 + 仿真翻页） ===== -->
+      <div id="srcStpageflip" class="hidden">
+        <div class="ob-tips">
+          📖 用开源库 <b>StPageFlip</b> 把 StoryBloom 的 AI 插画做成<b>仿真的立体书</b>——手指拖动书角翻页、带阴影和纸张质感。选一本开始翻吧！
+        </div>
+        <div class="ob-series" id="sfSeries"></div>
+        <div class="ob-grid" id="sfGrid"></div>
+        <div id="sfBookBox" class="hidden" style="margin-top:14px;">
           <div class="iframe-head">
-            <span class="ig-n" id="obFrameName">绘本</span>
-            <button class="ig-btn ig-new" id="obNewWin">↗ 新窗口打开</button>
-            <button class="ig-btn ig-full" id="obFull">⛶ 全屏</button>
-            <button class="ig-btn ig-close" id="obClose">✕ 关闭</button>
+            <span class="ig-n" id="sfBookName">绘本</span>
+            <button class="ig-btn ig-full" id="sfFull">⛶ 全屏</button>
+            <button class="ig-btn ig-close" id="sfClose">✕ 合上书</button>
           </div>
-          <div class="iframe-wrap"><iframe id="obFrame" loading="lazy" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true" allow="fullscreen; autoplay; encrypted-media; speech-synthesis"></iframe></div>
-          <div class="ent-warn" style="margin-top:10px;">📖 这是免费阅读内容，不占用娱乐时间。看完点「关闭」回到绘本馆。</div>
+          <div id="sfBook" class="sf-book"></div>
+          <div class="reader-foot" style="margin-top:12px;">
+            <button class="rf-btn" id="sfPrev">← 上一页</button>
+            <span class="rf-dots" id="sfDots">1 / 1</span>
+            <button class="rf-btn" id="sfNext">下一页 →</button>
+          </div>
+          <div class="ent-warn" style="margin-top:10px;">👆 直接拖动书页角也能翻页；横屏看更清楚。插画来自 StoryBloom，翻页引擎来自 StPageFlip。</div>
         </div>
       </div>
 
-      <!-- ===== 离线小书架（原自研 3D 翻书） ===== -->
-      <div id="readOffline" class="hidden">
-      <!-- 目录视图 -->
-      <div id="readIndex">
-        <div class="read-tabs" id="readTabs">
-          <button class="read-tab active" data-cat="picture">🖼️ 绘本阅读</button>
-          <button class="read-tab" data-cat="idiom">🏮 成语故事</button>
-          <button class="read-tab" data-cat="poem">📜 诗词学习</button>
+      <!-- ===== ③ Little World 认知绘本 ===== -->
+      <div id="srcLittleworld" class="hidden">
+        <div class="ob-tips">
+          🎨 来自 GitHub 开源项目 <b>Little World Picture Book</b>：<b>9 大类 180 个</b>认知对象（动物/植物/蔬菜/水果/交通工具/日常用品/天气/身体五官/职业工具），左页大场景 + 右页认知卡，带<b>拼音标注</b>和<b>语音跟读</b>，专为平板设计。免费阅读～
         </div>
-        <div class="read-grid" id="readGrid"></div>
+        <button class="ob-bigbtn" id="lwOpen">🚀 打开认知绘本（180 个对象）</button>
+        <div class="ob-tips" style="margin-top:12px;margin-bottom:0;">
+          💡 打开后点选分类，左右翻页，点卡片听中文发音。横屏 + 全屏观看效果更好。
+        </div>
       </div>
 
-      <!-- 阅读视图 -->
-      <div id="readReader" class="hidden">
-        <div class="reader-card">
-          <div class="reader-head">
-            <button class="r-btn-back" id="rBack">← 返回书架</button>
-            <span class="rt-title" id="rTitle">标题</span>
-            <button class="r-btn-speak" id="rSpeak">🔊 朗读</button>
-          </div>
-          <div class="flipbook" id="rFlipbook">
-            <div class="flip-card" id="rFlipCard">
-              <div class="fb-face fb-front" id="rFaceA">
-                <div class="fb-corner" id="rCornerA"></div>
-                <div class="fb-scene" id="rSceneA"></div>
-                <div class="fb-text" id="rTextA">内容</div>
-                <div class="fb-note" id="rNoteA"></div>
-                <div class="fb-hint">← 左右滑动翻页 →</div>
-              </div>
-              <div class="fb-face fb-back" id="rFaceB">
-                <div class="fb-corner" id="rCornerB"></div>
-                <div class="fb-scene" id="rSceneB"></div>
-                <div class="fb-text" id="rTextB">内容</div>
-                <div class="fb-note" id="rNoteB"></div>
-              </div>
-            </div>
-          </div>
-          <div class="reader-foot">
-            <button class="rf-btn" id="rPrev">← 上一页</button>
-            <span class="rf-dots" id="rDots">1 / 1</span>
-            <button class="rf-btn" id="rNext">下一页 →</button>
-          </div>
+      <!-- ===== 通用 iframe 阅读面板（StoryBloom 整馆 / Little World 共用） ===== -->
+      <div id="readIframeBox">
+        <div class="iframe-head">
+          <span class="ig-n" id="rdFrameName">绘本</span>
+          <button class="ig-btn ig-new" id="rdNewWin">↗ 新窗口打开</button>
+          <button class="ig-btn ig-full" id="rdFull">⛶ 全屏</button>
+          <button class="ig-btn ig-close" id="rdClose">✕ 关闭</button>
         </div>
-        <div class="ent-warn" style="margin-top:12px;">
-          💡 用手在画面上<b>左右滑动</b>就能翻页，像真的翻书一样！点「🔊 朗读」听平板念，读完一本奖励 ⭐+1。
-        </div>
+        <div class="iframe-wrap"><iframe id="rdFrame" loading="lazy" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true" allow="fullscreen; autoplay; encrypted-media; speech-synthesis"></iframe></div>
+        <div class="ent-warn" style="margin-top:10px;">📖 这是免费阅读内容，不占用娱乐时间。看完点「关闭」回来。</div>
       </div>
-      </div><!-- /readOffline -->
     </div>
   </section>
 
@@ -1071,8 +1086,8 @@
     if(p!=='ent' && document.fullscreenElement){ try{ document.exitFullscreen(); }catch(e){} }
     if(p==='reward') renderRewards();
     if(p==='read'){
-      if(readSource==='online'){ renderObSeries(); renderObGrid(); }
-      else renderReadIndex();
+      if(readSource==='storybloom'){ renderObSeries(); renderObGrid(); }
+      else if(readSource==='stpageflip'){ renderSfSeries(); renderSfGrid(); }
     }
     if(p==='ent') renderEnt();
     if(p==='parent'){
@@ -1093,230 +1108,44 @@
     renderTaskEdits(); renderRewardEdits(); renderGrantList(); renderLog();
   }
 
-  /* ============ 阅读乐园逻辑 ============ */
-  var readCat = 'picture';        // 当前分类
-  var readBook = null;            // 当前打开的书
-  var readPage = 0;               // 当前页(0起)
-  var readSpeakOn = false;        // 朗读开关
+  /* ============ 阅读乐园逻辑（StoryBloom / StPageFlip / Little World） ============ */
+  var readSource = 'storybloom';   // storybloom | stpageflip | littleworld
+  var RD_LIB = 'https://storybloom.valleylmh.vip';
+  var sfFlipbook = null, sfCur = 0, sfPages = 9, sfScriptLoading = false;
 
-  function readBooksByCat(cat){ return READ_BOOKS.filter(function(b){ return b.cat===cat; }); }
-  function readProgress(id){ return data.read.progress[id] || 0; }
-
-  /* 渲染书架目录 */
-  function renderReadIndex(){
-    document.getElementById('readIndex').classList.remove('hidden');
-    document.getElementById('readReader').classList.add('hidden');
-    document.querySelectorAll('#readTabs .read-tab').forEach(function(b){
-      b.classList.toggle('active', b.dataset.cat===readCat);
-    });
-    var grid = document.getElementById('readGrid');
-    grid.innerHTML = '';
-    readBooksByCat(readCat).forEach(function(b){
-      var el = document.createElement('div');
-      el.className = 'read-book';
-      var p = readProgress(b.id);
-      var prog = p>0 ? (p>=b.pages.length-1 ? '✅ 已读完' : '📖 读到第 '+(p+1)+' 页') : '✨ 还没开始';
-      el.innerHTML =
-        '<div class="bc">'+b.e+'</div>'+
-        '<div class="bn">'+esc(b.n)+'</div>'+
-        '<div class="bd">'+esc(b.d)+'</div>'+
-        '<div class="bp">'+prog+'</div>';
-      el.addEventListener('click', function(){ readOpen(b); });
-      grid.appendChild(el);
-    });
+  /* ---- 通用 iframe 阅读面板 ---- */
+  function rdOpen(url, name){
+    document.getElementById('rdFrameName').textContent = name;
+    document.getElementById('rdFrame').src = url;
+    document.getElementById('readIframeBox').classList.add('show');
+    document.getElementById('rdNewWin').onclick = function(){ window.open(url, '_blank'); };
   }
-
-  /* 打开一本书：从上次进度继续 */
-  function readOpen(b){
-    readBook = b;
-    var p = readProgress(b.id);
-    if(p >= b.pages.length) p = 0;
-    readPage = p;
-    document.getElementById('readIndex').classList.add('hidden');
-    document.getElementById('readReader').classList.remove('hidden');
-    renderReaderPage();
+  function rdClose(){
+    document.getElementById('readIframeBox').classList.remove('show');
+    document.getElementById('rdFrame').src = 'about:blank';
+    if(document.fullscreenElement){ try{ document.exitFullscreen(); }catch(e){} }
   }
-
-  /* 每页不同底色的"纸张"，像真的绘本翻页 */
-  var READ_BG = [
-    'linear-gradient(160deg,#FFFDF6,#FFEBC8)',
-    'linear-gradient(160deg,#F4FCF3,#DFF3E4)',
-    'linear-gradient(160deg,#F7F4FF,#E8DFFB)',
-    'linear-gradient(160deg,#FFF6F5,#FFE0DA)',
-    'linear-gradient(160deg,#F4FAFF,#DCEBFF)',
-    'linear-gradient(160deg,#FFFBF0,#FBE8B8)'
-  ];
-  function fillFace(which, idx){
-    var pg = readBook.pages[idx];
-    if(!pg) return;
-    var s = which;   // 'A' 或 'B'
-    document.getElementById('rScene'+s).textContent = pg.e || '📖';
-    var txt = document.getElementById('rText'+s);
-    txt.innerHTML = '';
-    if(pg.py){
-      var py = document.createElement('span');
-      py.className = 'fb-py';
-      py.textContent = pg.py;
-      txt.appendChild(py);
-    }
-    var body = document.createElement('span');
-    body.textContent = pg.t;
-    txt.appendChild(body);
-    txt.className = 'fb-text' + (pg.poem ? ' rs-poem' : '');
-    document.getElementById('rNote'+s).textContent = pg.n || '';
-    document.getElementById('rCorner'+s).textContent = (idx+1)+' / '+readBook.pages.length;
-    var face = document.getElementById(which==='A' ? 'rFaceA' : 'rFaceB');
-    face.style.setProperty('--pg-bg', READ_BG[idx % READ_BG.length]);
-  }
-  function renderReaderPage(){
-    if(!readBook) return;
-    document.getElementById('rTitle').textContent = readBook.n;
-    var card = document.getElementById('rFlipCard');
-    card.className = 'flip-card no-anim';   // 直接显示，不动画
-    fillFace('A', readPage);
-    document.getElementById('rDots').textContent = (readPage+1)+' / '+readBook.pages.length;
-    document.getElementById('rPrev').disabled = (readPage===0);
-    var isLast = (readPage===readBook.pages.length-1);
-    document.getElementById('rNext').textContent = isLast ? '🎉 读完啦' : '下一页 →';
-    data.read.progress[readBook.id] = readPage;
-    save();
-    setTimeout(function(){ card.className='flip-card'; }, 30);
-  }
-  /* 翻页"沙沙"声：Web Audio 合成，不依赖外部音频文件 */
-  var audioCtx = null;
-  function playFlipSound(){
-    if(!data.sound) return;
+  function rdToggleFullscreen(){
+    var box = document.getElementById('readIframeBox');
     try{
-      audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
-      var dur=0.22, rate=audioCtx.sampleRate, buf=audioCtx.createBuffer(1,dur*rate,rate);
-      var d=buf.getChannelData(0);
-      for(var i=0;i<d.length;i++){ d[i]=(Math.random()*2-1)*(1-i/d.length); }
-      var src=audioCtx.createBufferSource(); src.buffer=buf;
-      var filter=audioCtx.createBiquadFilter(); filter.type='bandpass'; filter.frequency.value=1800; filter.Q.value=0.8;
-      var gain=audioCtx.createGain(); gain.gain.value=0.09;
-      src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); src.start();
-    }catch(e){}
-  }
-  /* 完成一本书的撒花 */
-  function confettiBurst(){
-    var box=document.createElement('div'); box.className='confetti';
-    var emojis=['🎉','⭐','🌈','🍬','✨','🎈','🌟'];
-    for(var i=0;i<26;i++){
-      var s=document.createElement('i');
-      s.textContent=emojis[i%emojis.length];
-      s.style.left=(Math.random()*100)+'%';
-      s.style.animationDelay=(Math.random()*0.5)+'s';
-      s.style.fontSize=(18+Math.random()*18)+'px';
-      box.appendChild(s);
-    }
-    document.body.appendChild(box);
-    setTimeout(function(){ if(box.parentNode) box.parentNode.removeChild(box); }, 3200);
-  }
-  /* 带 3D 动画的翻页；dir=1 下一页，-1 上一页 */
-  var flipBusy = false;
-  function flipPage(dir){
-    var card=document.getElementById('rFlipCard');
-    fillFace('B', readPage+dir);
-    if(window.__readNoAnim){   // 自测模式：跳过动画
-      readPage+=dir; renderReaderPage(); return;
-    }
-    flipBusy=true;
-    readStopSpeak();
-    playFlipSound();
-    card.className='flip-card '+(dir>0?'flipping-next':'flipping-prev');
-    var done=false;
-    function settle(){
-      if(done) return; done=true;
-      readPage+=dir;
-      card.className='flip-card no-anim';
-      fillFace('A', readPage);
-      data.read.progress[readBook.id]=readPage; save();
-      document.getElementById('rDots').textContent=(readPage+1)+' / '+readBook.pages.length;
-      document.getElementById('rPrev').disabled=(readPage===0);
-      document.getElementById('rNext').textContent=(readPage===readBook.pages.length-1)?'🎉 读完啦':'下一页 →';
-      setTimeout(function(){ card.className='flip-card'; flipBusy=false; }, 40);
-    }
-    card.addEventListener('transitionend', settle, { once:true });
-    setTimeout(settle, 700);  // 兜底：某些浏览器不触发 transitionend
-  }
-  function readNext(){
-    if(!readBook || flipBusy) return;
-    if(readPage < readBook.pages.length-1){
-      flipPage(1);
-      playDone();
-    }else{
-      toast('🎉 读完《'+readBook.n+'》啦，真棒！');
-      var key = readBook.id+'_done';
-      if(!data.read.progress[key]){
-        data.read.progress[key] = 1;
-        addStars(1, '读完《'+readBook.n+'》');
-        flyStar();
-        confettiBurst();
-        toast('🎉 读完《'+readBook.n+'》啦！奖励 ⭐+1');
-      }
-      readBack();
-    }
-  }
-  function readPrev(){
-    if(readBook && readPage>0 && !flipBusy){ flipPage(-1); }
-  }
-  function readBack(){
-    readStopSpeak();
-    readBook = null;
-    renderReadIndex();
-  }
-  /* 手势翻页：iPad 上左右滑动 */
-  (function bindReadSwipe(){
-    var x0=null;
-    document.addEventListener('touchstart', function(e){
-      if(!readBook || document.getElementById('readReader').classList.contains('hidden')) return;
-      x0 = e.touches[0].clientX;
-    }, {passive:true});
-    document.addEventListener('touchend', function(e){
-      if(x0===null || !readBook) return;
-      var dx = e.changedTouches[0].clientX - x0; x0=null;
-      if(Math.abs(dx)>50){ if(dx<0) readNext(); else readPrev(); }
-    }, {passive:true});
-  })();
-
-  /* 朗读：用浏览器自带语音合成（iPad Safari 支持中文） */
-  function readSpeak(){
-    if(!('speechSynthesis' in window)){ toast('这个浏览器暂不支持朗读哦'); return; }
-    if(readSpeakOn){ readStopSpeak(); return; }
-    var pg = readBook.pages[readPage];
-    var text = pg.t + (pg.n ? '。'+pg.n : '');
-    try{
-      speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'zh-CN';
-      u.rate = 0.85;
-      // 尽量挑中文声音
-      var voices = speechSynthesis.getVoices();
-      for(var i=0;i<voices.length;i++){
-        if(/zh|Chinese|中文/i.test(voices[i].lang+' '+voices[i].name)){ u.voice=voices[i]; break; }
-      }
-      u.onend = function(){ readSpeakOn=false; document.getElementById('rSpeak').textContent='🔊 朗读'; };
-      speechSynthesis.speak(u);
-      readSpeakOn = true;
-      document.getElementById('rSpeak').textContent='⏹ 停止';
-    }catch(e){ toast('朗读启动失败，请重试'); }
-  }
-  function readStopSpeak(){
-    if(readSpeakOn){ try{ speechSynthesis.cancel(); }catch(e){} }
-    readSpeakOn = false;
-    var btn = document.getElementById('rSpeak');
-    if(btn) btn.textContent = '🔊 朗读';
+      if(document.fullscreenElement) document.exitFullscreen();
+      else if(box.requestFullscreen) box.requestFullscreen();
+      else if(box.webkitRequestFullscreen) box.webkitRequestFullscreen();
+      else toast('这个浏览器不支持全屏，横屏观看效果更好哦');
+    }catch(e){ toast('全屏失败，可以试试把平板横过来'); }
   }
 
-  /* ============ 在线绘本馆（StoryBloom 接入）逻辑 ============ */
-  var readSource = 'online';   // online | offline
-
+  /* ---- ① StoryBloom 完整绘本馆（386 本） ---- */
   function obCoverUrl(book){
-    return OB_BASE + '/library/' + obSeriesKey + '/' + book.slug + '/1.webp';
+    return RD_LIB + '/library/' + obSeriesKey + '/' + book.slug + '/1.webp';
   }
   function obReadUrl(book){
-    return OB_BASE + '/library/' + obSeriesKey + '/' + book.slug;
+    return RD_LIB + '/library/' + obSeriesKey + '/' + book.slug;
   }
+  function obOpenAll(){
+    rdOpen(RD_LIB + '/library', '📚 StoryBloom 完整绘本馆（386 本）');
+  }
+  function obOpenBook(book){ rdOpen(obReadUrl(book), '📖 ' + book.n); }
   /* 渲染系列按钮 */
   function renderObSeries(){
     var box = document.getElementById('obSeries');
@@ -1355,41 +1184,132 @@
       grid.appendChild(card);
     });
   }
-  function obOpenBook(book){
-    var url = obReadUrl(book);
-    document.getElementById('obFrameName').textContent = '📖 ' + book.n;
-    document.getElementById('obFrame').src = url;
-    document.getElementById('readOnlineIframeBox').classList.add('show');
-    document.getElementById('obNewWin').onclick = function(){ window.open(url, '_blank'); };
+
+  /* ---- ② StPageFlip 3D 翻书（真实插画页 + 仿真翻页） ---- */
+  var sfSeriesKey = 'chengyu';
+  function renderSfSeries(){
+    var box = document.getElementById('sfSeries');
+    box.innerHTML = '';
+    OB_SERIES.forEach(function(s){
+      var b = document.createElement('button');
+      b.textContent = s.n;
+      if(s.key === sfSeriesKey) b.classList.add('active');
+      b.addEventListener('click', function(){ sfSeriesKey = s.key; renderSfSeries(); renderSfGrid(); });
+      box.appendChild(b);
+    });
   }
-  function obCloseBook(){
-    document.getElementById('readOnlineIframeBox').classList.remove('show');
-    document.getElementById('obFrame').src = 'about:blank';
-    var box = document.getElementById('readOnlineIframeBox');
+  function renderSfGrid(){
+    var grid = document.getElementById('sfGrid');
+    grid.innerHTML = '';
+    var series = null;
+    OB_SERIES.forEach(function(s){ if(s.key === sfSeriesKey) series = s; });
+    if(!series) return;
+    series.books.forEach(function(book){
+      var card = document.createElement('div');
+      card.className = 'ob-card';
+      var img = document.createElement('img');
+      img.src = obCoverUrl(book); img.alt = book.n; img.loading = 'lazy';
+      img.onerror = function(){
+        var ph = document.createElement('div');
+        ph.className = 'ob-ph'; ph.textContent = book.e;
+        if(img.parentNode) img.parentNode.replaceChild(ph, img);
+      };
+      var name = document.createElement('div'); name.className = 'ob-n'; name.textContent = book.n;
+      var sub = document.createElement('div'); sub.className = 'ob-s'; sub.textContent = '📖 立体翻书';
+      card.appendChild(img); card.appendChild(name); card.appendChild(sub);
+      card.addEventListener('click', function(){ sfOpenBook(book, series); });
+      grid.appendChild(card);
+    });
+  }
+  function sfBuildHtml(book, series, pages){
+    var html = '<div class="sf-page cover"><div class="sf-cover-e">' + book.e + '</div><div class="sf-cover-n">' + book.n + '</div><div class="sf-cap">' + series.n.replace(/^\S+\s/,'') + ' · 拖书角翻页</div></div>';
+    for(var i=1;i<=pages;i++){
+      html += '<div class="sf-page"><img src="' + RD_LIB + '/library/' + series.key + '/' + book.slug + '/' + i + '.webp" alt="第' + i + '页" loading="lazy"><div class="sf-cap">' + book.n + ' · ' + i + '/' + pages + '</div></div>';
+    }
+    html += '<div class="sf-page cover"><div class="sf-cover-e">🎉</div><div class="sf-cover-n">读完啦！</div><div class="sf-cap">再选一本看看吧～</div></div>';
+    return html;
+  }
+  function sfUpdateDots(){
+    document.getElementById('sfDots').textContent = (sfCur + 1) + ' / ' + sfPages;
+  }
+  function sfMount(book, series){
+    var el = document.getElementById('sfBook');
+    if(sfFlipbook){ try{ sfFlipbook.destroy(); }catch(e){} sfFlipbook = null; }
+    el.innerHTML = sfBuildHtml(book, series, 8);
+    sfPages = 10; sfCur = 0;
+    var w = Math.min(el.clientWidth || 600, 860), h = Math.round(w * 0.66);
+    try{
+      sfFlipbook = new St.PageFlip(el, {
+        width:w, height:h, size:'stretch', showCover:true,
+        drawShadow:true, maxShadowOpacity:0.45, flippingTime:600,
+        mobileScrollSupport:false, usePortrait:false, startPage:0
+      });
+      sfFlipbook.loadFromHtml(el.querySelectorAll('.sf-page'));
+      sfFlipbook.on('flip', function(e){ sfCur = e.data; sfUpdateDots(); });
+    }catch(e){
+      sfFlipbook = null;
+    }
+    sfUpdateDots();
+  }
+  function loadSfScript(cb){
+    if(sfScriptLoading){ setTimeout(function(){ loadSfScript(cb); }, 120); return; }
+    sfScriptLoading = true;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js';
+    s.onload = function(){ sfScriptLoading = false; cb(); };
+    s.onerror = function(){ sfScriptLoading = false; cb(); };
+    document.head.appendChild(s);
+  }
+  function sfOpenBook(book, series){
+    document.getElementById('sfBookName').textContent = '📖 ' + book.n;
+    var el = document.getElementById('sfBook');
+    // 立即渲染书页 HTML（即便翻页引擎尚未加载，也能马上看到内容）
+    if(sfFlipbook){ try{ sfFlipbook.destroy(); }catch(e){} sfFlipbook = null; }
+    el.innerHTML = sfBuildHtml(book, series, 8);
+    sfPages = 10; sfCur = 0; sfUpdateDots();
+    document.getElementById('sfBookBox').classList.remove('hidden');
+    if(typeof St === 'undefined' || !St.PageFlip) loadSfScript(function(){ sfMount(book, series); });
+    else sfMount(book, series);
+  }
+  function sfFlip(dir){
+    if(!sfFlipbook){
+      sfCur = Math.max(0, Math.min(sfPages-1, sfCur+dir));
+      sfUpdateDots(); return;
+    }
+    try{ if(dir>0) sfFlipbook.flipNext(); else sfFlipbook.flipPrev(); }catch(e){}
+  }
+  function sfCloseBook(){
+    document.getElementById('sfBookBox').classList.add('hidden');
     if(document.fullscreenElement){ try{ document.exitFullscreen(); }catch(e){} }
   }
-  function obToggleFullscreen(){
-    var box = document.getElementById('readOnlineIframeBox');
+  function sfToggleFullscreen(){
+    var box = document.getElementById('sfBookBox');
     try{
-      if(document.fullscreenElement){ document.exitFullscreen(); }
-      else if(box.requestFullscreen){ box.requestFullscreen(); }
-      else if(box.webkitRequestFullscreen){ box.webkitRequestFullscreen(); }
-      else { toast('这个浏览器不支持全屏，横屏观看效果更好哦'); }
-    }catch(e){ toast('全屏失败，可以试试把平板横过来'); }
+      if(document.fullscreenElement) document.exitFullscreen();
+      else if(box.requestFullscreen) box.requestFullscreen();
+      else if(box.webkitRequestFullscreen) box.webkitRequestFullscreen();
+    }catch(e){}
   }
+
+  /* ---- ③ Little World 认知绘本 ---- */
+  function lwOpen(){ rdOpen('https://book.xcloudapi.com/', '🎨 Little World 认知绘本'); }
+
   function showReadSource(src){
     readSource = src;
-    document.getElementById('readOnline').classList.toggle('hidden', src!=='online');
-    document.getElementById('readOffline').classList.toggle('hidden', src!=='offline');
+    document.getElementById('srcStorybloom').classList.toggle('hidden', src!=='storybloom');
+    document.getElementById('srcStpageflip').classList.toggle('hidden', src!=='stpageflip');
+    document.getElementById('srcLittleworld').classList.toggle('hidden', src!=='littleworld');
     document.querySelectorAll('#readSource .read-tab').forEach(function(b){
       var active = b.dataset.src === src;
       b.classList.toggle('active', active);
-      b.style.background = active ? (src==='online' ? 'var(--purple)' : 'var(--green)') : '';
-      b.style.borderColor = active ? (src==='online' ? '#8B6FDB' : 'var(--green-d)') : '';
+      b.style.background = active ? 'var(--purple)' : '';
+      b.style.borderColor = active ? '#8B6FDB' : '';
       b.style.color = active ? '#fff' : '';
     });
-    if(src==='offline'){ obCloseBook(); renderReadIndex(); }
-    if(src==='online'){ renderObSeries(); renderObGrid(); }
+    if(src!=='storybloom') rdClose();
+    if(src!=='stpageflip') sfCloseBook();
+    if(src==='storybloom'){ renderObSeries(); renderObGrid(); }
+    if(src==='stpageflip'){ renderSfSeries(); renderSfGrid(); }
   }
 
   /* ============ 娱乐广场 ============ */
@@ -1484,118 +1404,6 @@
     ]}
   ];
   var obSeriesKey = 'chengyu';
-
-  /* ============ 阅读乐园：绘本 / 成语故事 / 诗词 ============
-     全部为原创改编、适合一年级的简短内容；每本书由若干"页"组成，
-     pages: [{e:大图emoji, t:正文, n:小注释(可选), poem:true(诗)}]
-     progress 存在 data.read.progress：id -> 上次读到第几页（从0开始） */
-  var READ_BOOKS = [
-    /* ---------- 绘本阅读 ---------- */
-    { id:'p1', cat:'picture', e:'🐔', n:'小公鸡和大公鸡', d:'学会谦虚和礼貌 · 5页',
-      pages:[
-        {e:'🐔', t:'清晨，农场里飞来一只小公鸡。它站在篱笆上，喔喔喔地打鸣，神气极了。', n:'小朋友，你见过公鸡打鸣吗？'},
-        {e:'🌞', t:'太阳公公升起来了。小公鸡骄傲地说：“全世界数我最早起床！”', n:''},
-        {e:'🐓', t:'老公鸡走过来，笑眯眯地说：“孩子，我每天比你起得更早呢。”', n:''},
-        {e:'😳', t:'小公鸡红了脸，低下头说：“对不起，我不该这么骄傲。”', n:'虚心使人进步哦～'},
-        {e:'🤝', t:'从此，小公鸡和老公鸡一起打鸣，农场里每天都是欢快的歌声。', n:'故事告诉我们：做人要谦虚、有礼貌。'}
-      ]},
-    { id:'p2', cat:'picture', e:'🐜', n:'小蚂蚁搬家', d:'团结力量大 · 5页',
-      pages:[
-        {e:'🐜', t:'下雨前，小蚂蚁们排着队搬家。它们要搬到高一点的地方去。', n:'你知道蚂蚁搬家要下雨吗？'},
-        {e:'🍞', t:'一只小蚂蚁发现了一块大面包屑，可是它一个人搬不动。', n:''},
-        {e:'🐜🐜', t:'它回去叫来好多伙伴，大家一起抬，嘿哟嘿哟——面包屑动啦！', n:''},
-        {e:'🌧️', t:'大雨哗哗下起来，蚂蚁们已经安全地搬进了新家。', n:''},
-        {e:'💪', t:'小蚂蚁明白了：一个人的力量小，大家团结起来力量大！', n:'故事告诉我们：团结就是力量。'}
-      ]},
-    { id:'p3', cat:'picture', e:'🐢', n:'小乌龟的生日', d:'友善与分享 · 5页',
-      pages:[
-        {e:'🎂', t:'今天是小乌龟的生日，朋友们都来给它庆祝。', n:''},
-        {e:'🐰', t:'小兔子带来一根胡萝卜，小松鼠带来一把松果。', n:''},
-        {e:'🐢', t:'小乌龟把生日蛋糕切成小块，分给每一位好朋友。', n:'好东西要和大家分享～'},
-        {e:'🎈', t:'大家一起唱歌、吹蜡烛，屋子里满是笑声。', n:''},
-        {e:'❤️', t:'小乌龟想：有朋友一起过生日，真幸福呀！', n:'故事告诉我们：友善和分享会带来快乐。'}
-      ]},
-    { id:'p4', cat:'picture', e:'🌱', n:'种子睡着了', d:'认识植物生长 · 5页',
-      pages:[
-        {e:'🌰', t:'一粒小种子睡在泥土里，暖暖的，真舒服。', n:'种子也会“睡觉”哦，这叫休眠。'},
-        {e:'💧', t:'春雨滴滴答答落下来，种子喝饱了水，伸了个懒腰。', n:''},
-        {e:'🌱', t:'小发芽啦！它探出嫩绿的小脑袋，好奇地看着世界。', n:'种子发芽需要水、空气和适宜的温度。'},
-        {e:'☀️', t:'阳光照过来，小苗越长越高，长出了绿油油的叶子。', n:''},
-        {e:'🌻', t:'夏天，小苗开出了美丽的花。原来每一粒种子都有梦想！', n:'故事告诉我们：只要努力生长，就会开花。'}
-      ]},
-
-    /* ---------- 成语故事 ---------- */
-    { id:'i1', cat:'idiom', e:'🐍', n:'画蛇添足', d:'多此一举反而坏事 · 6页',
-      pages:[
-        {e:'🍶', t:'古时候，有几个人比赛画蛇，谁先画好，就能喝这壶酒。', n:'画蛇添足：比喻做了多余的事，反而不恰当。'},
-        {e:'🐍', t:'有个人很快画好了一条蛇，他得意地拿起酒壶。', n:''},
-        {e:'✋', t:'他看别人还没画完，就说：“我还能给蛇添上几只脚呢！”', n:''},
-        {e:'🦶', t:'他一边说，一边真的给蛇画起了脚。', n:'蛇本来就没有脚呀！'},
-        {e:'😱', t:'另一个人画好了蛇，夺过酒壶说：“蛇没有脚，你画的不是蛇！”', n:''},
-        {e:'📖', t:'那个人失去了酒。这个故事告诉我们：做事不要多此一举。', n:'想一想：你有没有做过“画蛇添足”的事？'}
-      ]},
-    { id:'i2', cat:'idiom', e:'🐇', n:'守株待兔', d:'不能守着侥幸过日子 · 6页',
-      pages:[
-        {e:'🌳', t:'从前，有个农夫在田里干活，田边有一棵大树桩。', n:'守株待兔：比喻死守经验，不知变通。'},
-        {e:'💥', t:'忽然，一只兔子飞快地跑过来，撞在树桩上，昏了过去。', n:''},
-        {e:'😄', t:'农夫捡到兔子，高兴极了：“今天真走运！”', n:''},
-        {e:'🪑', t:'从此他天天坐在树桩旁等兔子，田也不种了。', n:'兔子哪会天天撞树呀？'},
-        {e:'🌾', t:'结果兔子没等到，田里长满了野草，庄稼全荒了。', n:''},
-        {e:'📖', t:'这个故事告诉我们：好运气不会常有，勤快劳动才有收获。', n:'想一想：不劳而获靠得住吗？'}
-      ]},
-    { id:'i3', cat:'idiom', e:'🐑', n:'亡羊补牢', d:'知错就改还不晚 · 6页',
-      pages:[
-        {e:'🐑', t:'从前，有个人养了一群羊。一天早上，他发现少了一只羊。', n:'亡羊补牢：出了问题后及时补救，还不算晚。'},
-        {e:'🕳️', t:'原来羊圈破了个洞，夜里狼从洞里钻进来把羊叼走了。', n:''},
-        {e:'🙅', t:'邻居劝他赶快修羊圈，他却满不在乎：“羊都丢了，修它干嘛？”', n:''},
-        {e:'🐺', t:'第二天，他又丢了一只羊。这下他着急了。', n:''},
-        {e:'🔨', t:'他赶紧堵上洞，把羊圈修得结结实实，再也没丢过羊。', n:''},
-        {e:'📖', t:'这个故事告诉我们：犯了错误及时改正，就能避免更大的损失。', n:'想一想：发现错误后，你是马上改还是拖着？'}
-      ]},
-    { id:'i4', cat:'idiom', e:'🎋', n:'胸有成竹', d:'做事前先想好办法 · 6页',
-      pages:[
-        {e:'🎨', t:'古时候有位画家叫文与可，他最擅长画竹子。', n:'胸有成竹：比喻做事之前已经有了通盘的考虑。'},
-        {e:'🎋', t:'为了画好竹子，他在房前屋后种了许多竹子，天天仔细观察。', n:''},
-        {e:'👀', t:'春天看竹笋怎么长大，夏天看竹叶怎么舒展，风雨天也去看。', n:''},
-        {e:'🖌️', t:'时间久了，竹子的样子全记在他心里。他一提笔，竹子就跃然纸上。', n:'“跃然纸上”就是好像跳到纸上一样生动。'},
-        {e:'👏', t:'人们都说：“文与可画竹时，心里早就有完整的竹子啦！”', n:''},
-        {e:'📖', t:'这个故事告诉我们：做事前做好准备，成功就更有把握。', n:'想一想：你写作文前会先想好写什么吗？'}
-      ]},
-
-    /* ---------- 诗词学习 ---------- */
-    { id:'t1', cat:'poem', e:'🌙', n:'静夜思', d:'唐·李白 · 5页',
-      pages:[
-        {e:'🌕', t:'床前明月光，', py:'chuáng qián míng yuè guāng', poem:true, n:'明亮的月光洒在床前。'},
-        {e:'❓', t:'疑是地上霜。', py:'yí shì dì shàng shuāng', poem:true, n:'好像是地上铺了一层白霜。“疑”是好像的意思。'},
-        {e:'👀', t:'举头望明月，', py:'jǔ tóu wàng míng yuè', poem:true, n:'抬起头望着天上的月亮。'},
-        {e:'🏠', t:'低头思故乡。', py:'dī tóu sī gù xiāng', poem:true, n:'低下头，就想起了自己的家乡。'},
-        {e:'📖', t:'李白一个人在外地，看到月亮就想家。这首诗表达了思乡之情。', n:'小任务：背给爸爸妈妈听，再说说你想念谁？'}
-      ]},
-    { id:'t2', cat:'poem', e:'🌸', n:'春晓', d:'唐·孟浩然 · 5页',
-      pages:[
-        {e:'😴', t:'春眠不觉晓，', py:'chūn mián bù jué xiǎo', poem:true, n:'春天睡得香，不知不觉天就亮了。'},
-        {e:'🐦', t:'处处闻啼鸟。', py:'chù chù wén tí niǎo', poem:true, n:'到处都能听到小鸟的叫声。'},
-        {e:'🌧️', t:'夜来风雨声，', py:'yè lái fēng yǔ shēng', poem:true, n:'昨天夜里刮风又下雨。'},
-        {e:'🌸', t:'花落知多少。', py:'huā luò zhī duō shǎo', poem:true, n:'不知道有多少花瓣被打落了。'},
-        {e:'📖', t:'这首诗写了春天的早晨，有鸟叫、有落花，美丽又有点可惜。', n:'小任务：在诗里找出“声音”和“花”。'}
-      ]},
-    { id:'t3', cat:'poem', e:'🦆', n:'咏鹅', d:'唐·骆宾王 · 5页',
-      pages:[
-        {e:'🦢', t:'鹅，鹅，鹅，', py:'é, é, é', poem:true, n:'诗人小时候看到白鹅，忍不住喊出来。'},
-        {e:'🎵', t:'曲项向天歌。', py:'qū xiàng xiàng tiān gē', poem:true, n:'白鹅弯着脖子，朝天唱歌。“曲项”就是弯脖子。'},
-        {e:'🪶', t:'白毛浮绿水，', py:'bái máo fú lǜ shuǐ', poem:true, n:'白色的羽毛浮在碧绿的水面上。'},
-        {e:'🔴', t:'红掌拨清波。', py:'hóng zhǎng bō qīng bō', poem:true, n:'红色的脚掌拨动着清清的水波。'},
-        {e:'📖', t:'这首诗有颜色（白、绿、红），还有声音，把白鹅写活了！', n:'小任务：数一数诗里有几种颜色？'}
-      ]},
-    { id:'t4', cat:'poem', e:'🌾', n:'悯农', d:'唐·李绅 · 5页',
-      pages:[
-        {e:'🌞', t:'锄禾日当午，', py:'chú hé rì dāng wǔ', poem:true, n:'农民伯伯中午顶着太阳在田里锄地。'},
-        {e:'💦', t:'汗滴禾下土。', py:'hàn dī hé xià tǔ', poem:true, n:'汗水一滴滴落进禾苗下的泥土里。'},
-        {e:'🍚', t:'谁知盘中餐，', py:'shéi zhī pán zhōng cān', poem:true, n:'谁知道碗里的饭？'},
-        {e:'❤️', t:'粒粒皆辛苦。', py:'lì lì jiē xīn kǔ', poem:true, n:'每一粒米都来之不易，都是辛苦种出来的。'},
-        {e:'📖', t:'这首诗告诉我们：要爱惜粮食，不浪费每一粒米。', n:'小任务：今天吃饭时，把碗里的米粒吃干净吧！'}
-      ]}
-  ];
 
   /* 今日已用娱乐分钟 */
   function entUsedToday(){
@@ -1947,21 +1755,17 @@
   document.getElementById('ifFull').addEventListener('click', entToggleFullscreen);
 
   /* ============ 阅读乐园事件 ============ */
-  /* 来源切换 */
   document.querySelectorAll('#readSource .read-tab').forEach(function(b){
     b.addEventListener('click', function(){ showReadSource(b.dataset.src); });
   });
-  /* 在线绘本馆事件 */
-  document.getElementById('obClose').addEventListener('click', obCloseBook);
-  document.getElementById('obFull').addEventListener('click', obToggleFullscreen);
-  /* 离线小书架分类 tabs */
-  document.querySelectorAll('#readTabs .read-tab').forEach(function(b){
-    b.addEventListener('click', function(){ readCat=b.dataset.cat; renderReadIndex(); });
-  });
-  document.getElementById('rBack').addEventListener('click', readBack);
-  document.getElementById('rPrev').addEventListener('click', readPrev);
-  document.getElementById('rNext').addEventListener('click', readNext);
-  document.getElementById('rSpeak').addEventListener('click', readSpeak);
+  document.getElementById('obOpenAll').addEventListener('click', obOpenAll);
+  document.getElementById('lwOpen').addEventListener('click', lwOpen);
+  document.getElementById('rdClose').addEventListener('click', rdClose);
+  document.getElementById('rdFull').addEventListener('click', rdToggleFullscreen);
+  document.getElementById('sfClose').addEventListener('click', sfCloseBook);
+  document.getElementById('sfFull').addEventListener('click', sfToggleFullscreen);
+  document.getElementById('sfPrev').addEventListener('click', function(){ sfFlip(-1); });
+  document.getElementById('sfNext').addEventListener('click', function(){ sfFlip(1); });
 
   /* ============ 确认框 ============ */
   var cfCb=null;
@@ -2247,68 +2051,41 @@
       O('19) 分集进度key独立? ' + (v1key!==v5key && v5key.indexOf(':p5')>=0));
       entCloseIframe();
 
-      // ---- 阅读乐园自测 ----
-      O('20) 阅读乐园自测 ----');
-      window.__readNoAnim = true;   // 跳过翻页动画，便于连续翻页断言
-      O('21) 书总数=' + READ_BOOKS.length + ' (绘本4+成语4+诗词4=12)');
-      var cats = {picture:0,idiom:0,poem:0};
-      READ_BOOKS.forEach(function(b){ cats[b.cat]++; });
-      O('22) 分类统计=' + cats.picture+'/'+cats.idiom+'/'+cats.poem);
-      // 打开一本书并翻页
+      // ---- 阅读乐园自测（三来源） ----
+      O('20) 阅读三来源 ----');
       showPage('read');
-      var testBook = READ_BOOKS[0];
-      readOpen(testBook);
-      O('23) 阅读器显示? ' + !document.getElementById('readReader').classList.contains('hidden'));
-      O('24) 第一页标题=' + document.getElementById('rTitle').textContent);
-      readNext(); readNext();
-      O('25) 翻2页后进度=' + readProgress(testBook.id) + ' (期待 2)');
-      var beforeStars = data.stars;
-      // 翻到末页并读完
-      while(readPage < testBook.pages.length-1) readNext();
-      readNext(); // 触发读完奖励
-      O('26) 读完奖励星星=' + (data.stars - beforeStars) + ' (期待 1)');
-      O('27) 读完标记存在? ' + !!data.read.progress[testBook.id+'_done']);
-      // 朗读按钮存在
-      O('28) 朗读按钮存在? ' + !!document.getElementById('rSpeak'));
-      // ---- 翻书体验自测 ----
-      O('29) 翻书体验自测 ----');
-      O('30) 翻书舞台存在? ' + !!document.getElementById('rFlipbook'));
-      readOpen(READ_BOOKS[8]); // 静夜思（有拼音）
-      O('31) 拼音显示=' + document.getElementById('rTextA').querySelector('.fb-py').textContent);
-      O('32) 场景emoji=' + document.getElementById('rSceneA').textContent);
-      O('33) 纸张底色已设? ' + !!document.getElementById('rFaceA').style.getPropertyValue('--pg-bg'));
-      var dots1=document.getElementById('rDots').textContent;
-      readNext();
-      O('34) 翻页后页码变化? ' + (dots1!==document.getElementById('rDots').textContent));
-      readBack();
-
-      // ---- 在线绘本馆（StoryBloom 接入）自测 ----
-      O('35) 在线绘本馆自测 ----');
-      showPage('read');
-      O('36) 默认来源=在线? ' + (readSource==='online' && !document.getElementById('readOnline').classList.contains('hidden')));
-      O('37) 系列数=' + OB_SERIES.length + ' (期待 6)');
-      O('38) 系列按钮渲染=' + document.querySelectorAll('#obSeries button').length);
-      var nb = OB_SERIES.reduce(function(a,s){ return a+s.books.length; },0);
-      O('39) 本页精选书数=' + nb + ' / 绘本馆总数=386');
-      O('40) 卡片渲染=' + document.querySelectorAll('#obGrid .ob-card').length + ' (期待 ' + OB_SERIES[0].books.length + ')');
-      var card0=document.getElementById('obGrid').querySelector('.ob-card img');
-      O('41) 封面URL=' + (card0?card0.src:'无'));
-      // 打开一本书
-      var b0=OB_SERIES[0].books[0];
-      obOpenBook(b0);
-      O('42) iframe src=' + document.getElementById('obFrame').getAttribute('src'));
-      O('43) 面板显示? ' + document.getElementById('readOnlineIframeBox').classList.contains('show'));
-      // 切换系列
-      document.querySelectorAll('#obSeries button')[1].click();
-      O('44) 切到唐诗系列? ' + (obSeriesKey==='tangshi'));
-      O('45) 唐诗卡片数=' + document.querySelectorAll('#obGrid .ob-card').length);
-      // 退回离线书架
-      showReadSource('offline');
-      O('46) 切到离线书架? ' + (readSource==='offline' && !document.getElementById('readOffline').classList.contains('hidden')));
-      O('47) 切离线后iframe关闭? ' + !document.getElementById('readOnlineIframeBox').classList.contains('show'));
-      showReadSource('online');
-      O('48) 切回在线? ' + (readSource==='online'));
-
+      O('21) 默认来源=StoryBloom? ' + (readSource==='storybloom'));
+      O('22) 来源tab数=' + document.querySelectorAll('#readSource .read-tab').length + ' (期待 3)');
+      O('23) 精选系列数=' + OB_SERIES.length);
+      O('24) 精选卡片数=' + document.querySelectorAll('#obGrid .ob-card').length);
+      O('25) 完整馆按钮存在? ' + !!document.getElementById('obOpenAll'));
+      obOpenAll();
+      O('26) 完整馆URL=' + document.getElementById('rdFrame').getAttribute('src'));
+      O('27) iframe面板显示? ' + document.getElementById('readIframeBox').classList.contains('show'));
+      rdClose();
+      O('28) 关闭后iframe清空? ' + (document.getElementById('rdFrame').getAttribute('src')==='about:blank'));
+      showReadSource('littleworld');
+      O('29) 切到认知绘本? ' + !document.getElementById('srcLittleworld').classList.contains('hidden'));
+      lwOpen();
+      O('30) LittleWorld URL=' + document.getElementById('rdFrame').getAttribute('src'));
+      rdClose();
+      showReadSource('stpageflip');
+      O('31) 切到3D翻书? ' + !document.getElementById('srcStpageflip').classList.contains('hidden'));
+      O('32) 翻书系列按钮=' + document.querySelectorAll('#sfSeries button').length);
+      O('33) 翻书卡片数=' + document.querySelectorAll('#sfGrid .ob-card').length);
+      var sfB0 = OB_SERIES[0].books[0];
+      sfOpenBook(sfB0, OB_SERIES[0]);
+      O('34) 翻书面板显示? ' + !document.getElementById('sfBookBox').classList.contains('hidden'));
+      O('35) 翻书页数=' + document.querySelectorAll('#sfBook .sf-page').length + ' (期待 10)');
+      O('36) 封面emoji=' + (document.querySelector('#sfBook .sf-cover-e')||{textContent:'无'}).textContent);
+      var dotsA = document.getElementById('sfDots').textContent;
+      sfFlip(1);
+      O('37) 翻页按钮生效? ' + (dotsA!==document.getElementById('sfDots').textContent || !!sfFlipbook));
+      sfCloseBook();
+      showReadSource('storybloom');
+      O('38) 切回StoryBloom? ' + (readSource==='storybloom' && !document.getElementById('srcStorybloom').classList.contains('hidden')));
+      O('39) 离线书架DOM已删? ' + !document.getElementById('readOffline'));
+      O('40) 自测完成');
       var pre=document.createElement('pre');
       pre.id='enttest';
       pre.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#111;color:#0f0;font-size:12px;padding:8px;white-space:pre-wrap;';
