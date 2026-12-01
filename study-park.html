@@ -288,6 +288,40 @@
   }
   .iframe-wrap iframe{ position:absolute; top:0; left:0; width:100%; height:100%; border:none; }
 
+  /* ---------- 在线绘本馆（StoryBloom 接入） ---------- */
+  .ob-tips{
+    background:linear-gradient(135deg,#EEF9FF,#F3EBFF); border:2px solid #D9E8FF;
+    border-radius:16px; padding:12px 14px; font-size:13px; line-height:1.6; margin-bottom:12px;
+  }
+  .ob-tips b{ color:#5B4AC0; }
+  .ob-series{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .ob-series button{
+    border:2px solid #E8E0D0; background:#fff; color:var(--ink); border-radius:999px;
+    padding:7px 13px; font-size:13px; font-weight:800; cursor:pointer;
+  }
+  .ob-series button.active{ background:var(--purple); border-color:#8B6FDB; color:#fff; }
+  .ob-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  @media(max-width:520px){ .ob-grid{ grid-template-columns:repeat(2,1fr); } }
+  .ob-card{
+    background:#fff; border:2px solid #EFE6D4; border-radius:14px; overflow:hidden;
+    cursor:pointer; box-shadow:0 4px 12px rgba(80,60,120,.10); transition:transform .15s;
+  }
+  .ob-card:active{ transform:scale(.94); }
+  .ob-card img{ width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:#F3EEE0; }
+  .ob-card .ob-ph{
+    width:100%; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center;
+    font-size:56px; background:linear-gradient(135deg,#FFE9B8,#FFD0E0);
+  }
+  .ob-card .ob-n{ font-size:12px; font-weight:800; padding:7px 6px 3px; line-height:1.3; }
+  .ob-card .ob-s{ font-size:10px; color:var(--sub); padding:0 6px 8px; }
+  #readOnlineIframeBox{ display:none; margin-top:14px; }
+  #readOnlineIframeBox.show{ display:block; }
+  #readOnlineIframeBox:fullscreen{ background:#000; padding:12px; margin:0; }
+  #readOnlineIframeBox:fullscreen .iframe-wrap{ padding-bottom:0; height:calc(100vh - 90px); }
+  #readOnlineIframeBox:fullscreen .iframe-wrap iframe{ height:100%; }
+  #readOnlineIframeBox:fullscreen .ent-warn{ display:none; }
+  .iframe-head .ig-new{ background:var(--blue); color:#28405c; }
+
   /* ---------- 阅读乐园：翻书绘本 ---------- */
   .read-tabs{ display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
   .read-tab{
@@ -470,6 +504,38 @@
       <h2 class="sec-title">📖 阅读乐园 <small>绘本 · 成语 · 诗词</small></h2>
       <p style="color:var(--sub);font-size:13px;margin:-4px 0 14px;">每天读一点，知识慢慢积累～ 内容免费，不花星星哦！</p>
 
+      <!-- 来源切换 -->
+      <div class="read-tabs" id="readSource" style="margin-bottom:12px;">
+        <button class="read-tab active" data-src="online" style="background:var(--purple);border-color:#8B6FDB;color:#fff;">🌟 在线绘本馆（真实插画）</button>
+        <button class="read-tab" data-src="offline">📚 离线小书架</button>
+      </div>
+
+      <!-- ===== 在线绘本馆（StoryBloom） ===== -->
+      <div id="readOnline">
+        <div class="ob-tips">
+          🌟 这里是从 GitHub 开源项目 <b>StoryBloom 绘本馆</b>接入的 <b>386 本中英双语绘本</b>，每页都有真正的 AI 插画，还能逐页朗读、自动翻页。<b>阅读完全免费，不花星星</b>～<br>
+          <span style="color:var(--sub);font-size:12px;">内容由 StoryBloom 提供（storybloom.valleylmh.vip），需联网使用。想离线看可用「离线小书架」。</span>
+        </div>
+        <div class="ob-series" id="obSeries"></div>
+        <div class="ob-grid" id="obGrid"></div>
+        <div class="ob-tips" style="margin-top:12px;margin-bottom:0;">
+          💡 点开绘本后，在画面里可以选「中文 / 中英双语」、点喇叭听朗读。手机上横屏、点右下角可全屏观看。
+        </div>
+        <!-- 在线绘本 iframe 面板 -->
+        <div id="readOnlineIframeBox">
+          <div class="iframe-head">
+            <span class="ig-n" id="obFrameName">绘本</span>
+            <button class="ig-btn ig-new" id="obNewWin">↗ 新窗口打开</button>
+            <button class="ig-btn ig-full" id="obFull">⛶ 全屏</button>
+            <button class="ig-btn ig-close" id="obClose">✕ 关闭</button>
+          </div>
+          <div class="iframe-wrap"><iframe id="obFrame" loading="lazy" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true" allow="fullscreen; autoplay; encrypted-media; speech-synthesis"></iframe></div>
+          <div class="ent-warn" style="margin-top:10px;">📖 这是免费阅读内容，不占用娱乐时间。看完点「关闭」回到绘本馆。</div>
+        </div>
+      </div>
+
+      <!-- ===== 离线小书架（原自研 3D 翻书） ===== -->
+      <div id="readOffline" class="hidden">
       <!-- 目录视图 -->
       <div id="readIndex">
         <div class="read-tabs" id="readTabs">
@@ -515,6 +581,7 @@
           💡 用手在画面上<b>左右滑动</b>就能翻页，像真的翻书一样！点「🔊 朗读」听平板念，读完一本奖励 ⭐+1。
         </div>
       </div>
+      </div><!-- /readOffline -->
     </div>
   </section>
 
@@ -1003,7 +1070,10 @@
     // 离开娱乐广场页时退出全屏，避免在别的页面残留全屏播放器
     if(p!=='ent' && document.fullscreenElement){ try{ document.exitFullscreen(); }catch(e){} }
     if(p==='reward') renderRewards();
-    if(p==='read') renderReadIndex();
+    if(p==='read'){
+      if(readSource==='online'){ renderObSeries(); renderObGrid(); }
+      else renderReadIndex();
+    }
     if(p==='ent') renderEnt();
     if(p==='parent'){
       if(!parentUnlocked){
@@ -1238,6 +1308,90 @@
     if(btn) btn.textContent = '🔊 朗读';
   }
 
+  /* ============ 在线绘本馆（StoryBloom 接入）逻辑 ============ */
+  var readSource = 'online';   // online | offline
+
+  function obCoverUrl(book){
+    return OB_BASE + '/library/' + obSeriesKey + '/' + book.slug + '/1.webp';
+  }
+  function obReadUrl(book){
+    return OB_BASE + '/library/' + obSeriesKey + '/' + book.slug;
+  }
+  /* 渲染系列按钮 */
+  function renderObSeries(){
+    var box = document.getElementById('obSeries');
+    box.innerHTML = '';
+    OB_SERIES.forEach(function(s){
+      var b = document.createElement('button');
+      b.textContent = s.n;
+      if(s.key === obSeriesKey) b.classList.add('active');
+      b.addEventListener('click', function(){ obSeriesKey = s.key; renderObSeries(); renderObGrid(); });
+      box.appendChild(b);
+    });
+  }
+  /* 渲染某系列的书封面（真实 AI 插画 webp，失败回退 emoji） */
+  function renderObGrid(){
+    var grid = document.getElementById('obGrid');
+    grid.innerHTML = '';
+    var series = null;
+    OB_SERIES.forEach(function(s){ if(s.key === obSeriesKey) series = s; });
+    if(!series) return;
+    series.books.forEach(function(book){
+      var card = document.createElement('div');
+      card.className = 'ob-card';
+      var img = document.createElement('img');
+      img.src = obCoverUrl(book);
+      img.alt = book.n;
+      img.loading = 'lazy';
+      img.onerror = function(){
+        var ph = document.createElement('div');
+        ph.className = 'ob-ph'; ph.textContent = book.e;
+        if(img.parentNode) img.parentNode.replaceChild(ph, img);
+      };
+      var name = document.createElement('div'); name.className = 'ob-n'; name.textContent = book.n;
+      var sub = document.createElement('div'); sub.className = 'ob-s'; sub.textContent = series.n.replace(/^\S+\s/,'');
+      card.appendChild(img); card.appendChild(name); card.appendChild(sub);
+      card.addEventListener('click', function(){ obOpenBook(book); });
+      grid.appendChild(card);
+    });
+  }
+  function obOpenBook(book){
+    var url = obReadUrl(book);
+    document.getElementById('obFrameName').textContent = '📖 ' + book.n;
+    document.getElementById('obFrame').src = url;
+    document.getElementById('readOnlineIframeBox').classList.add('show');
+    document.getElementById('obNewWin').onclick = function(){ window.open(url, '_blank'); };
+  }
+  function obCloseBook(){
+    document.getElementById('readOnlineIframeBox').classList.remove('show');
+    document.getElementById('obFrame').src = 'about:blank';
+    var box = document.getElementById('readOnlineIframeBox');
+    if(document.fullscreenElement){ try{ document.exitFullscreen(); }catch(e){} }
+  }
+  function obToggleFullscreen(){
+    var box = document.getElementById('readOnlineIframeBox');
+    try{
+      if(document.fullscreenElement){ document.exitFullscreen(); }
+      else if(box.requestFullscreen){ box.requestFullscreen(); }
+      else if(box.webkitRequestFullscreen){ box.webkitRequestFullscreen(); }
+      else { toast('这个浏览器不支持全屏，横屏观看效果更好哦'); }
+    }catch(e){ toast('全屏失败，可以试试把平板横过来'); }
+  }
+  function showReadSource(src){
+    readSource = src;
+    document.getElementById('readOnline').classList.toggle('hidden', src!=='online');
+    document.getElementById('readOffline').classList.toggle('hidden', src!=='offline');
+    document.querySelectorAll('#readSource .read-tab').forEach(function(b){
+      var active = b.dataset.src === src;
+      b.classList.toggle('active', active);
+      b.style.background = active ? (src==='online' ? 'var(--purple)' : 'var(--green)') : '';
+      b.style.borderColor = active ? (src==='online' ? '#8B6FDB' : 'var(--green-d)') : '';
+      b.style.color = active ? '#fff' : '';
+    });
+    if(src==='offline'){ obCloseBook(); renderReadIndex(); }
+    if(src==='online'){ renderObSeries(); renderObGrid(); }
+  }
+
   /* ============ 娱乐广场 ============ */
   /* 外部网页游戏库（全部免注册、免费；仅收录可页内嵌入的，确保"星星兑换时长"机制生效）
      embed:true = 可嵌入页内，到点自动关闭（受时间奖励机制控制）
@@ -1267,6 +1421,69 @@
     { e:'🔨', n:'开心锤锤合集1（第1-10集）', d:'乐观少年锤锤的搞笑日常（15分钟）', bvid:'BV1mzV3zaE9B', dur:895, parts:10 },
     { e:'🚀', n:'儿童科普纪录片·宇宙篇', d:'212 集宇宙科普纪录片（超长合集）', bvid:'BV1pXtqegE1V', dur:39642, parts:30 }
   ];
+
+  /* ============ 在线绘本馆：StoryBloom 开源项目接入 ============
+     来源：github.com/valleylmh/storybloom（MIT），在线版 storybloom.valleylmh.vip
+     每本书 = {series, slug, n(中文名), e(占位emoji)}；封面图 URL =
+     https://storybloom.valleylmh.vip/library/<series>/<slug>/1.webp
+     阅读页 URL = https://storybloom.valleylmh.vip/library/<series>/<slug>
+     series 用 Official 分类：chengyu/xiyouji/tangshi/haoqi/sanzijing/qiche/richang/yanyu */
+  var OB_BASE = 'https://storybloom.valleylmh.vip';
+  var OB_SERIES = [
+    { key:'chengyu',     n:'🏮 成语故事', e:'🏮', books:[
+      {slug:'shou-zhu-dai-tu',n:'守株待兔',e:'🐰'},
+      {slug:'hu-jia-hu-wei',n:'狐假虎威',e:'🦊'},
+      {slug:'hua-she-tian-zu',n:'画蛇添足',e:'🐍'},
+      {slug:'ba-miao-zhu-zhang',n:'拔苗助长',e:'🌾'},
+      {slug:'wang-yang-bu-lao',n:'亡羊补牢',e:'🐑'},
+      {slug:'jing-di-zhi-wa',n:'井底之蛙',e:'🐸'},
+      {slug:'yu-gong-yi-shan',n:'愚公移山',e:'⛰️'},
+      {slug:'yan-er-dao-ling',n:'掩耳盗铃',e:'🔔'},
+      {slug:'zi-xiang-mao-dun',n:'自相矛盾',e:'🛡️'},
+      {slug:'ke-zhou-qiu-jian',n:'刻舟求剑',e:'⚔️'}
+    ]},
+    { key:'tangshi',     n:'📜 唐诗入画', e:'🌸', books:[
+      {slug:'yong-e',n:'咏鹅',e:'🦢'},
+      {slug:'jing-ye-si',n:'静夜思',e:'🌙'},
+      {slug:'chun-xiao',n:'春晓',e:'🌅'},
+      {slug:'deng-guan-que-lou',n:'登鹳雀楼',e:'🏯'},
+      {slug:'lu-chai',n:'鹿柴',e:'🌲'},
+      {slug:'wang-lu-shan-pu-bu',n:'望庐山瀑布',e:'💦'},
+      {slug:'jiang-xue',n:'江雪',e:'❄️'},
+      {slug:'min-nong-qi-er',n:'悯农',e:'🌾'},
+      {slug:'chi-shang',n:'池上',e:'🪷'},
+      {slug:'zeng-wang-lun',n:'赠汪伦',e:'⛵'}
+    ]},
+    { key:'xiyouji',     n:'🐒 西游记', e:'🐒', books:[
+      {slug:'shi-hou-chu-shi',n:'石猴出世',e:'🐵'},
+      {slug:'da-nao-tian-gong',n:'大闹天宫',e:'☁️'},
+      {slug:'wu-xing-shan-xia',n:'五行山下',e:'⛰️'},
+      {slug:'san-da-bai-gu-jing',n:'三打白骨精',e:'👻'},
+      {slug:'zhen-jia-mei-hou-wang',n:'真假美猴王',e:'🐒'},
+      {slug:'san-jie-ba-jiao-shan',n:'三借芭蕉扇',e:'🔥'},
+      {slug:'shi-tu-xiang-yu',n:'师徒相遇',e:'🧑‍🦲'},
+      {slug:'bai-long-ma',n:'白龙马',e:'🐎'}
+    ]},
+    { key:'haoqi',       n:'🔬 好奇为什么', e:'🔬', books:[
+      {slug:'tian-kong-wei-shen-me-shi-lan-se',n:'天空为什么是蓝色的',e:'🌈'},
+      {slug:'yue-liang-wei-shen-me-gen-zhe-wo-zou',n:'月亮为什么跟着我走',e:'🌕'},
+      {slug:'xing-xing-wei-shen-me-hui-zha-yan',n:'星星为什么会眨眼',e:'⭐'},
+      {slug:'wei-shen-me-hui-xia-yu',n:'为什么会下雨',e:'🌧️'}
+    ]},
+    { key:'qiche',       n:'🚗 城市汽车小队', e:'🚗', books:[
+      {slug:'hong-lu-deng-wei-shen-me-hui-bian-se',n:'红绿灯为什么会变色',e:'🚦'},
+      {slug:'gong-jiao-che-zen-me-zhi-dao-xia-yi-zhan',n:'公交车怎么知道下一站',e:'🚌'},
+      {slug:'di-tie-wei-shen-me-pao-de-kuai',n:'地铁为什么跑得快',e:'🚇'},
+      {slug:'xiao-fang-che-wei-shen-me-yao-ming-di',n:'消防车为什么要鸣笛',e:'🚒'}
+    ]},
+    { key:'richang',     n:'🌈 日常系列', e:'🌈', books:[
+      {slug:'lan-ping-guo',n:'烂苹果',e:'🍎'},
+      {slug:'she-bu-de-chuan-de-xin-xie',n:'舍不得穿的新鞋',e:'👟'},
+      {slug:'te-bie-de-ri-zi-shi-na-tian',n:'特别的日子是哪天',e:'🎁'},
+      {slug:'wan-ju-shan-li-zhao-xiao-che',n:'玩具山里找小车',e:'🚙'}
+    ]}
+  ];
+  var obSeriesKey = 'chengyu';
 
   /* ============ 阅读乐园：绘本 / 成语故事 / 诗词 ============
      全部为原创改编、适合一年级的简短内容；每本书由若干"页"组成，
@@ -1730,6 +1947,14 @@
   document.getElementById('ifFull').addEventListener('click', entToggleFullscreen);
 
   /* ============ 阅读乐园事件 ============ */
+  /* 来源切换 */
+  document.querySelectorAll('#readSource .read-tab').forEach(function(b){
+    b.addEventListener('click', function(){ showReadSource(b.dataset.src); });
+  });
+  /* 在线绘本馆事件 */
+  document.getElementById('obClose').addEventListener('click', obCloseBook);
+  document.getElementById('obFull').addEventListener('click', obToggleFullscreen);
+  /* 离线小书架分类 tabs */
   document.querySelectorAll('#readTabs .read-tab').forEach(function(b){
     b.addEventListener('click', function(){ readCat=b.dataset.cat; renderReadIndex(); });
   });
@@ -2056,6 +2281,33 @@
       readNext();
       O('34) 翻页后页码变化? ' + (dots1!==document.getElementById('rDots').textContent));
       readBack();
+
+      // ---- 在线绘本馆（StoryBloom 接入）自测 ----
+      O('35) 在线绘本馆自测 ----');
+      showPage('read');
+      O('36) 默认来源=在线? ' + (readSource==='online' && !document.getElementById('readOnline').classList.contains('hidden')));
+      O('37) 系列数=' + OB_SERIES.length + ' (期待 6)');
+      O('38) 系列按钮渲染=' + document.querySelectorAll('#obSeries button').length);
+      var nb = OB_SERIES.reduce(function(a,s){ return a+s.books.length; },0);
+      O('39) 本页精选书数=' + nb + ' / 绘本馆总数=386');
+      O('40) 卡片渲染=' + document.querySelectorAll('#obGrid .ob-card').length + ' (期待 ' + OB_SERIES[0].books.length + ')');
+      var card0=document.getElementById('obGrid').querySelector('.ob-card img');
+      O('41) 封面URL=' + (card0?card0.src:'无'));
+      // 打开一本书
+      var b0=OB_SERIES[0].books[0];
+      obOpenBook(b0);
+      O('42) iframe src=' + document.getElementById('obFrame').getAttribute('src'));
+      O('43) 面板显示? ' + document.getElementById('readOnlineIframeBox').classList.contains('show'));
+      // 切换系列
+      document.querySelectorAll('#obSeries button')[1].click();
+      O('44) 切到唐诗系列? ' + (obSeriesKey==='tangshi'));
+      O('45) 唐诗卡片数=' + document.querySelectorAll('#obGrid .ob-card').length);
+      // 退回离线书架
+      showReadSource('offline');
+      O('46) 切到离线书架? ' + (readSource==='offline' && !document.getElementById('readOffline').classList.contains('hidden')));
+      O('47) 切离线后iframe关闭? ' + !document.getElementById('readOnlineIframeBox').classList.contains('show'));
+      showReadSource('online');
+      O('48) 切回在线? ' + (readSource==='online'));
 
       var pre=document.createElement('pre');
       pre.id='enttest';
